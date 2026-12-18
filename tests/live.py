@@ -1,4 +1,4 @@
-﻿"""Smoke-test the packaged Windows launcher with isolated input and process-scoped messages."""
+"""Smoke-test the packaged Windows launcher with isolated input and process-scoped messages."""
 import ctypes as C
 from ctypes import wintypes as W
 from pathlib import Path
@@ -70,10 +70,15 @@ with TemporaryDirectory(prefix="muzu-live-") as tmp:
     copyfile(root / "site/launcher.png", path)
     second = path.with_name("second.png")
     copyfile(path, second)
+    started = monotonic()
     process = Popen([str(root / "out/Muzu/Muzu.exe"), str(path), str(second)])
     try:
         main = wait_for(launcher)
-        sleep(.45)
+        print("Launcher visible after", round(monotonic()-started, 2), "s")
+        sleep(3)
+        from subprocess import check_output
+        print("Working set MiB", check_output(["powershell", "-NoProfile", "-Command",
+              f"[math]::Round((Get-Process -Id {process.pid}).WorkingSet64 / 1MB,1)"]).decode().strip())
         print("launcher visible", main)
         for term in ("window", "Capture", "Settings", "Clipboard", "Explorer", "Quick", "Care"):
             query(main, term)
