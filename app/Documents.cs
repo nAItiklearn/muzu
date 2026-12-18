@@ -1,4 +1,4 @@
-﻿using Windows.Data.Pdf;
+using Windows.Data.Pdf;
 using Windows.Storage;
 using Windows.Storage.Streams;
 using PdfSharp.Drawing;
@@ -60,7 +60,7 @@ sealed partial class Launcher
         int? page = single ? Number("Page number", 1) : null;
         var path = await Task.Run(() => ExportPages(file, page));
         files = [];
-        Reveal(path);
+        ShowResults([TryLength(file)], [path]);
     }
 
     internal static bool CanInk(PdfSharp.Pdf.PdfPage page)
@@ -111,7 +111,8 @@ sealed partial class Launcher
             foreach (var points in strokes.Where(s => s.Count > 1))
                 g.DrawLines(new XPen(XColors.MidnightBlue, 2 * x), points.Select(p => new XPoint(p.X * x, p.Y * y)).ToArray());
         }
-        Reveal(Processing.Output(file, "ink", ".pdf", o => pdf.Save(o)));
+        var result = Processing.Output(file, "ink", ".pdf", o => pdf.Save(o));
         files = [];
+        ShowResults([TryLength(file)], [result]);
     }
 }

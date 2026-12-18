@@ -27,7 +27,7 @@ sealed partial class Launcher
     }
 
     static readonly string[] photo = ["JPEG copy", "PNG copy", "Fit JPEG to KB", "Resize width", "Square crop", "Rotate right", "Mirror", "Strip metadata"];
-    static readonly string[] pdf = ["Merge PDF or images", "Extract page", "Rotate PDF", "Reverse PDF", "Protect PDF"];
+    static readonly string[] pdf = ["Merge PDF or images", "Extract page", "Rotate PDF", "Reverse PDF", "Protect PDF", "Arrange PDF pages", "Number PDF pages"];
     internal static readonly Dictionary<string, (string ext, string[] args)> media = new()
     {
         ["WebP image"] = (".webp", ["-frames:v", "1", "-c:v", "libwebp"]),
@@ -137,6 +137,9 @@ sealed partial class Launcher
         int width = label == "Resize width" ? Number("Width in pixels", 1080, 30000) : 0;
         long limit = label == "Fit JPEG to KB" ? 1000L * Number("Maximum KB. Dimensions may shrink.", 100) : 0;
         int page = label == "Extract page" ? Number("Page number", 1) : 1;
+        if (label == "Number PDF pages" && !Confirm("Stamp page numbers at the bottom center of a copy? Check the footer for overlapping text.")) return;
+        string order = label == "Arrange PDF pages"
+            ? Ask("Pages to keep, in order. Example: 3, 1-2. Omitted pages stay out of the copy.", "1") : "";
         string secret = label == "Protect PDF" ? Password() : "";
         string[] trim = [];
         if (label.StartsWith("Trim"))
@@ -176,7 +179,7 @@ sealed partial class Launcher
                     else if (pdf.Contains(label))
                     {
                         if (!path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase)) throw new IOException("Select a PDF.");
-                        outputs.Add(Processing.Output(path, "muzu", ".pdf", o => Processing.Pdf([path], o, label, secret, page)));
+                        outputs.Add(Processing.Output(path, "muzu", ".pdf", o => Processing.Pdf([path], o, label, secret, page, order)));
                     }
                     else
                     {

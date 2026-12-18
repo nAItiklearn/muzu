@@ -10,6 +10,8 @@ namespace Muzu;
 
 internal static class Processing
 {
+    static Processing() => PdfSharp.Fonts.GlobalFontSettings.UseWindowsFontsUnderWindows = true;
+
     internal static string Engine()
     {
         string local = Path.Combine(AppContext.BaseDirectory, "ffmpeg.exe");
@@ -141,7 +143,25 @@ internal static class Processing
         if (process.ExitCode != 0) throw new InvalidOperationException(error.Truncate(420));
     }
 
-    internal static void Pdf(string[] paths, string output, string mode, string secret = "", int page = 1)
+    internal static IEnumerable<int> PageOrder(string order, int count)
+    {
+        var used = new HashSet<int>();
+        foreach (string part in order.Split(','))
+        {
+            var ends = part.Split('-');
+            if (ends.Length > 2 || !int.TryParse(ends[0], out int start) || !int.TryParse(ends[^1], out int end)
+                || start < 1 || end < 1 || start > count || end > count)
+                throw new ArgumentException($"Choose pages from 1 to {count}, separated by commas or hyphens.");
+            for (int n = start; ; n += Math.Sign(end - start))
+            {
+                if (!used.Add(n)) throw new ArgumentException($"Page {n} is listed twice.");
+                yield return n - 1;
+                if (n == end) break;
+            }
+        }
+    }
+
+    internal static void Pdf(string[] paths, string output, string mode, string secret = "", int page = 1, string order = "")
     {
         using var doc = new PdfDocument();
         foreach (string path in paths)
@@ -149,7 +169,11 @@ internal static class Processing
             if (path.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
             {
                 using var original = PdfReader.Open(path, PdfDocumentOpenMode.Import);
-                if (mode == "Extract page")
+                if (mode == "Arrange PDF pages")
+                {
+                    foreach (int index in PageOrder(order, original.PageCount)) doc.AddPage(original.Pages[index]);
+                }
+                else if (mode == "Extract page")
                 {
                     if (page > original.PageCount) throw new ArgumentException("Page outside this document.");
                     doc.AddPage(original.Pages[page - 1]);
@@ -167,6 +191,21 @@ internal static class Processing
                 sheet.Width = XUnit.FromPoint(image.PointWidth); sheet.Height = XUnit.FromPoint(image.PointHeight);
                 using var gfx = XGraphics.FromPdfPage(sheet);
                 gfx.DrawImage(image, 0, 0, image.PointWidth, image.PointHeight);
+            }
+        }
+        if (mode == "Number PDF pages")
+        {
+            var font = new XFont("Arial", 10);
+            for (int i = 0; i < doc.PageCount; i++)
+            {
+                var sheet = doc.Pages[i];
+                if (!Launcher.CanInk(sheet) || sheet.Width.Point < 100 || sheet.Height.Point < 60)
+                    throw new IOException("Numbering requires uncropped, upright pages at least 100 by 60 points.");
+                using var gfx = XGraphics.FromPdfPage(sheet);
+                string text = $"{i + 1} / {doc.PageCount}";
+                var rect = new XRect((sheet.Width.Point - 80) / 2, sheet.Height.Point - 25, 80, 16);
+                gfx.DrawRectangle(XBrushes.White, rect);
+                gfx.DrawString(text, font, XBrushes.Black, rect, XStringFormats.Center);
             }
         }
         if (secret != "")

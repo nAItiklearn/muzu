@@ -110,6 +110,25 @@ class Checks
             var pdf = PathFor("pages.pdf");
             Processing.Pdf([file, small], pdf, "Merge PDF or images");
             using (var pages = PdfReader.Open(pdf, PdfDocumentOpenMode.Import)) Check(pages.PageCount == 2, "PDF merge");
+            Check(Processing.PageOrder("4-3, 1", 4).SequenceEqual([3, 2, 0]), "reverse range and omit");
+            foreach (string invalid in new[] { "", "1-2,2", "0", "3", "1-", "1,,2" })
+            {
+                try { Processing.PageOrder(invalid, 2).ToArray(); throw new Exception("Invalid order accepted"); }
+                catch (ArgumentException) { }
+            }
+            Check(true, "reject malformed, repeated and out-of-bounds pages");
+            var numbered = PathFor("numbered.pdf");
+            Processing.Pdf([pdf], numbered, "Number PDF pages");
+            using (var original = PdfReader.Open(pdf, PdfDocumentOpenMode.Import))
+            using (var stamped = PdfReader.Open(numbered, PdfDocumentOpenMode.Import))
+                Check(stamped.PageCount == 2 && Enumerable.Range(0, 2).All(i =>
+                    stamped.Pages[i].Contents.Elements.Count > original.Pages[i].Contents.Elements.Count), "number every PDF sheet");
+            var arranged = PathFor("arranged.pdf");
+            Processing.Pdf([pdf], arranged, "Arrange PDF pages", order: "2,1");
+            using (var original = PdfReader.Open(pdf, PdfDocumentOpenMode.Import))
+            using (var changed = PdfReader.Open(arranged, PdfDocumentOpenMode.Import))
+                Check(changed.PageCount == 2 && changed.Pages[0].Width.Point == original.Pages[1].Width.Point &&
+                    changed.Pages[1].Width.Point == original.Pages[0].Width.Point, "reordered saved PDF");
             var page = PathFor("one.pdf");
             Processing.Pdf([pdf], page, "Extract page", page: 2);
             using (var pages = PdfReader.Open(page, PdfDocumentOpenMode.Import)) Check(pages.PageCount == 1, "extract page");
@@ -195,8 +214,10 @@ class Checks
                 Check(window.WindowState == FormWindowState.Maximized, "maximize");
                 window.Close();
             }
-            using var app = new Launcher([]);
+            using var app = new Launcher([], enableShortcut: false);
             app.Show(); Application.DoEvents();
+            Check(Math.Abs(app.Width * 96.0 / app.DeviceDpi - 361) < 2, "compact launcher dimensions");
+            Check(app.Opacity >= .94, "readable opacity");
             using var screenshot = new Bitmap(app.Width, app.Height);
             app.DrawToBitmap(screenshot, app.ClientRectangle);
             if (args.Contains("--snapshot")) screenshot.Save("out/launcher.png", ImageFormat.Png);

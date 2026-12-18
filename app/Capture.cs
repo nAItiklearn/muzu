@@ -91,8 +91,7 @@ sealed partial class Launcher
     static async Task Recognize(Bitmap image)
     {
         string text = await ReadText(image);
-        Clipboard.SetText(text);
-        MessageBox.Show("Copied text\n\n" + text.Truncate(300), "Muzu");
+        if (Confirm(text.Truncate(300) + "\n\nCopy recognized text?")) Clipboard.SetText(text);
     }
 
     internal static async Task<string> ReadText(Bitmap image)

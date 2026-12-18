@@ -23,9 +23,9 @@ sealed partial class Launcher : Form
     readonly ListBox results = new();
     readonly List<Tool> tools = [];
     readonly ContextMenuStrip menu = new();
-    readonly Font small = new("Segoe UI", 9);
+    readonly Font small = new("Segoe UI", 9.7f);
     readonly Font bold = new("Segoe UI", 10, FontStyle.Bold);
-    readonly Font title = new("Georgia", 21, FontStyle.Italic);
+    readonly Font title = new("Segoe UI", 20, FontStyle.Bold);
     readonly Font symbols = new("Segoe Fluent Icons", 17);
     readonly Color ink = Color.FromArgb(25, 34, 48), blue = Color.FromArgb(52, 97, 214);
     readonly Icon mark;
@@ -44,13 +44,14 @@ sealed partial class Launcher : Form
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
     [DllImport("user32.dll")] static extern bool DestroyIcon(IntPtr h);
 
-    public Launcher(string[] initial)
+    public Launcher(string[] initial, bool enableShortcut = true)
     {
         files = initial;
         Text = "Muzu"; AccessibleName = "Muzu launcher";
         FormBorderStyle = FormBorderStyle.None;
         ShowInTaskbar = false; TopMost = true; KeyPreview = true;
         AutoScaleMode = AutoScaleMode.None; StartPosition = FormStartPosition.Manual;
+        Opacity = SystemInformation.HighContrast ? 1 : .95;
         BackColor = Color.FromArgb(242, 245, 251); DoubleBuffered = true;
         using var bitmap = new Bitmap(64, 64);
         using (var g = Graphics.FromImage(bitmap))
@@ -91,8 +92,8 @@ sealed partial class Launcher : Form
         Controls.AddRange([search, results]);
         WireDrop(this); WireDrop(results); WireDrop(search);
         BuildTools(); LayoutPanel();
-        registered = RegisterHotKey(Handle, 1, 0x4003, 32);
-        Shown += (_, _) => { Open(); if (!registered) MessageBox.Show("Shortcut in use. Open Muzu from the tray."); };
+        registered = enableShortcut && RegisterHotKey(Handle, 1, 0x4003, 32);
+        Shown += (_, _) => { Open(); if (enableShortcut && !registered) MessageBox.Show("Shortcut in use. Open Muzu from the tray."); };
         Deactivate += (_, _) => { if (!busy && !dragging) Hide(); };
         MouseMove += (_, e) => { var next = Hit(e.Location); if (next != hover) { hover = next; Invalidate(); } };
         MouseClick += (_, e) =>
@@ -108,12 +109,12 @@ sealed partial class Launcher : Form
 
     void LayoutPanel()
     {
-        int U(int n) => (int)Math.Round(n * DeviceDpi / 96f);
+        int U(int n) => (int)Math.Round(n * .82 * DeviceDpi / 96f);
         ClientSize = new Size(U(440), U(454));
         using GraphicsPath path = new();
-        path.AddRoundedRectangle(new Rectangle(0, 0, Width, Height), new Size(U(30), U(30)));
+        path.AddRoundedRectangle(new Rectangle(0, 0, Width, Height), new Size(U(35), U(35)));
         var old = Region; Region = new Region(path); old?.Dispose();
-        search.SetBounds(U(146), U(21), U(230), U(27));
+        search.SetBounds(U(138), U(18), U(234), U(31));
         results.SetBounds(U(20), U(65), U(400), U(336)); results.ItemHeight = U(42);
     }
 
@@ -206,7 +207,7 @@ sealed partial class Launcher : Form
             Label("Drop or open", small, blue, 220, 251);
         }
         else if (results.Items.Count == 0) Label("No matching tools", bold, ink, 220, 220);
-        Label(files.Length == 0 ? "Ctrl + Alt + Space    /    Type to search    /    Esc" : $"{files.Length} selected    ·    {Path.GetFileName(files[0]).Truncate(24)}    × Clear", small, ink, 220, 430);
+        Label(files.Length == 0 ? "Ctrl + Alt + Space   ·   Open / hide" : $"{files.Length} selected    ·    {Path.GetFileName(files[0]).Truncate(24)}    × Clear", small, ink, 220, 430);
     }
 
     protected override bool ProcessCmdKey(ref Message msg, Keys key)
@@ -221,7 +222,7 @@ sealed partial class Launcher : Form
 
     protected override void WndProc(ref Message m)
     {
-        if (m.Msg == 0x312) { if (Visible) Hide(); else Open(); return; }
+        if (m.Msg == 0x312 && m.WParam == 1) { if (Visible) Hide(); else Open(); return; }
         base.WndProc(ref m);
     }
 
