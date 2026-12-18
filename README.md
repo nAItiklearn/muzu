@@ -26,3 +26,9 @@ Run `dotnet run --project tests` on a Windows desktop. Add `-- --media` to exerc
 ## Build
 
 Run `dotnet publish app -c Release -r win-x64 --self-contained true -o out/Muzu`. Run Muzu.exe from the output folder. FFmpeg is optional and distributed separately. PDF processing uses PDFsharp (MIT).
+
+## Local site and packaging
+
+With Node.js, npm and .NET 10 installed, run `./package.ps1` in PowerShell. This creates the self-contained ZIP, SHA-256 checksum and a local copy of GSAP for the site. These generated files stay out of Git. Run `python -m http.server 4173 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:4173/. The website is a static local preview. See the notices page for third-party components.
+
+Use `dotnet run --project tests -- --media --ocr` to include local OCR and media checks. With no other instance running, `python tests/live.py` drives the packaged launcher and verifies a batch conversion without using your clipboard.

@@ -13,3 +13,4 @@ out/
 *.user
 /site/*.zip
 /site/gsap.min.js
+/site/SHA256SUMS.txt

@@ -19,6 +19,7 @@ class Checks
         string PathFor(string name) => Path.Combine(temp.FullName, name);
         try
         {
+            Check(Launcher.Quantity(999) == "999 B" && Launcher.Quantity(100000) == "100 KB", "result sizes");
             Check(!Launcher.CanSaveMasks(true, 1) && !Launcher.CanSaveMasks(false, 0) && Launcher.CanSaveMasks(false, 2), "no save during a drag");
             using (var test = new Bitmap(8, 8))
             {
@@ -39,6 +40,8 @@ class Checks
                 string text = Launcher.ReadText(sample).GetAwaiter().GetResult();
                 Check(text.Contains("HELLO", StringComparison.OrdinalIgnoreCase), "local OCR");
             }
+            Check(Launcher.DescribeOutput(PathFor("missing"), 300) == "Result unavailable", "missing result");
+            Check(Launcher.DescribeOutput(temp.FullName, null) == "Folder extracted", "extracted folder");
             var file = PathFor("gradient.png");
             using (var image = new Bitmap(1024, 768))
             {

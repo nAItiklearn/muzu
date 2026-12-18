@@ -123,11 +123,13 @@ sealed partial class Launcher
         var message = new Label { Text = label + "…", Dock = DockStyle.Fill, TextAlign = ContentAlignment.MiddleCenter };
         progress.Controls.AddRange([message, button]); progress.Show();
         var outputs = new List<string>();
+        long?[] sourceSizes = [];
         try
         {
             await Task.Run(() =>
             {
                 var token = cts.Token;
+                sourceSizes = paths.Select(TryLength).ToArray();
                 if (label == "Image collage") outputs.Add(Processing.Output(paths[0], "collage", ".png", o => Processing.Collage(paths, o)));
                 else if (label == "Create ZIP") outputs.Add(Processing.Output(paths[0], "bundle", ".zip", o => Processing.Zip(paths, o, token)));
                 else if (label == "Merge PDF or images") outputs.Add(Processing.Output(paths[0], "combined", ".pdf", o => Processing.Pdf(paths, o, label)));
@@ -157,7 +159,7 @@ sealed partial class Launcher
         }
         finally { progress.Close(); }
         files = [];
-        if (Confirm($"Saved {outputs.Count} beside the original.\n{outputs[0]}\n\nShow in Explorer?")) Reveal(outputs[0]);
+        ShowResults(sourceSizes, outputs);
     }
 }
 
