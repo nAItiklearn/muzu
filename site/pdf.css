@@ -1,0 +1,30 @@
+#pdf-preview{margin-top:40px;border-radius:24px;background:#ebedf5;color:#172439;padding:clamp(18px,4vw,50px);color-scheme:light}
+.pdf-heading,.pdf-pages,.pdf-controls,.pdf-controls label{display:flex;align-items:center;gap:12px}
+.pdf-heading{justify-content:space-between}
+.pdf-heading h3{font-size:clamp(22px,2.5vw,38px);letter-spacing:-.04em}
+#pdf-preview p{color:#45536d}
+.pdf-pages{justify-content:center;gap:5%;margin:42px auto;max-width:800px}
+.pdf-pages button{width:30%;aspect-ratio:3/4;container-type:inline-size;padding:2.5%;background:white;box-shadow:0 8px 18px #26355316;display:flex;flex-direction:column;text-align:left;position:relative;color:#1e324b;border-radius:3px}
+.pdf-pages button:hover{box-shadow:0 0 0 2px #99aedd}
+.pdf-pages button[aria-pressed=true]{outline:3px solid #2756bb;outline-offset:4px;z-index:1}
+#pdf-preview button:focus-visible{outline:3px solid #aa420d;outline-offset:4px}
+.pdf-pages b{font:normal 16cqw/1.2 Georgia,serif}
+.pdf-pages img{margin:8% 0;width:100%;height:69cqw;object-fit:cover}
+.pdf-pages span{width:100%;height:22cqw;background:repeating-linear-gradient(#dce0e8 0 2cqw,transparent 2cqw 6cqw)}
+.pdf-pages strong{margin:auto auto 0;font:600 max(10px,9cqw)/1 'Segoe UI',sans-serif;color:#244da8}
+.pdf-controls{justify-content:center;flex-wrap:wrap}
+.pdf-controls button,#pdf-reset{min-height:44px;border-radius:24px;background:white;color:#193864;font-size:15px;font-weight:600;padding:8px 18px}
+.pdf-controls button:disabled{background:#ffffff70;color:#646e80;cursor:default}
+.pdf-controls button:enabled:hover,#pdf-reset:hover{background:#214fb8;color:white}
+.pdf-controls label{cursor:pointer;min-height:44px;gap:6px}
+#pdf-number{accent-color:#2756bb;width:18px;height:18px}
+#pdf-state{text-align:center;margin-top:14px;font-size:14px}
+@media(max-width:600px){
+  .pdf-heading{align-items:start}
+  .pdf-heading p{font-size:14px;margin-top:6px}
+  .pdf-pages{margin:28px auto;gap:7%}
+  .pdf-pages button{width:28%}
+  .pdf-controls{gap:5px}
+  .pdf-controls button,#pdf-reset{padding:6px 9px;font-size:13px}
+  #pdf-state{margin-top:4px}
+}

@@ -128,3 +128,5 @@ fieldset input{position:absolute;clip-path:inset(50%);width:1px;height:1px}
 .policy a,.legal a{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .legal{padding:36px 0}
 .legal div{display:flex;flex-wrap:wrap;gap:26px}
+
+em,i{font-style:normal}

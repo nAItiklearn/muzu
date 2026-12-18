@@ -35,3 +35,15 @@
 .pair h3{margin:20px 0 6px}
 @media(max-width:800px){.facts,#actions{grid-template-columns:1fr 1fr}.pair{display:grid}.pair article{width:100%}.scene{min-height:290px;padding:25px 5%}}
 @media(max-width:560px){#actions{grid-template-columns:1fr}.filters{flex-direction:column}.filters input{flex:auto}.sheet{padding:16px}.sheet label{font-size:12px}.facts{font-size:14px}.pair{grid-template-columns:100%}}
+
+.transform{background:#f5e8d8;padding:24px 4%;gap:16px;justify-items:center}
+#edit{display:block;height:215px;width:100%;object-fit:contain}
+.commands{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.commands button,#hashSample{min-height:42px;font-size:14px;font-weight:600;background:#fff;color:#173766;padding:8px 12px;border-radius:18px}
+.commands button[aria-pressed=true],.commands button:hover,#hashSample:hover{background:#214fb8;color:white}
+.verify{background:#dceae4}
+.verify .sheet{color-scheme:light}
+.verify label{border:none;margin-top:6px}
+#digest{min-height:87px;display:block;font:14px/1.5 Consolas,monospace;overflow-wrap:anywhere;background:#f1f4fa;padding:12px;border-radius:8px;margin:16px 0 4px}
+#hashSample{color:#214fb8}
+#hashFile{max-width:100%}

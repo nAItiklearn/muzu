@@ -1,0 +1,58 @@
+@font-face {
+  font-family:"Muzu Pixel";
+  src:local("That That New Pixel Square"),url("muzu-pixel.woff2") format("woff2");
+  font-display:swap;
+}
+body {font-family:"General Sans","Segoe UI",sans-serif}
+body .brand, main h2, main section h2 em, main .examples h2, main .directory h2, main .facts strong, main .pair h3 {
+  font-family:"Muzu Pixel",serif;
+  font-weight:400;
+  font-style:normal;
+  letter-spacing:0;
+  line-height:1.1;
+}
+main .pair h3 {font-size:clamp(28px,2.5vw,36px)}
+
+main .pair {align-items:stretch;gap:22px}
+main .pair article {display:flex;flex-direction:column;background:#f5f5f3;border-radius:30px;padding:12px;color:#151c2c}
+main .pair h3 {order:-2;margin:20px 18px 5px}
+main .pair p {order:-1;color:#45536a;margin:0 18px 25px;line-height:1.5;font-size:17px}
+main .pair .scene {margin-top:auto;min-width:0;grid-template-columns:minmax(0,1fr);color:#192941}
+main .workshops .scene {padding:22px 5%;gap:12px;align-content:center;background:#bde4ff}
+main .workshops .snap {background:#d3e6fb}
+.monitor {background:#53799e url(lake.jpg) center/cover;width:100%;position:relative;height:200px;border-radius:14px;overflow:hidden}
+#pane {position:absolute;top:0;height:100%;background:white;box-shadow:0 6px 18px #12233c50;overflow:hidden;white-space:nowrap;font-size:14px}
+#pane div {background:#edf2f9;padding:7px 10px}
+#pane b,#pane span {display:block;margin:10px;overflow:hidden;text-overflow:ellipsis}
+#pane b {font:26px "Muzu Pixel",serif}
+#pane:after {display:block;content:"";margin:10px;height:42px;background:repeating-linear-gradient(#e1e8f1 0 5px,transparent 5px 14px)}
+main .workshops .tidy {background:#e4dffb}
+#snippet {width:100%;height:166px;resize:vertical;background:#192336;color:#d9f3e6;caret-color:white;border:0;padding:16px;border-radius:14px;font:15px/1.55 Consolas,monospace}
+#json-result {font-size:14px;text-align:center}
+#faq.questions {display:block;padding:72px 0}
+#faq h2 {font-size:clamp(44px,5vw,68px);border:none;margin:0}
+.answers {display:grid;grid-template-columns:1fr 2.25fr;gap:4%;margin:48px 0}
+.answers h3 {font:500 21px/1.3 "Segoe UI",sans-serif;margin:0}
+.answers h3 span {display:block;font:56px/1.1 "Muzu Pixel",serif;color:#296bdf}
+.answers:last-child h3 span {color:#098e67}
+#faq details {background:#f5f5f3;border:none;border-radius:24px;padding:14px 20px;margin-bottom:10px}
+#faq summary {align-items:center;font-size:18px}
+#faq summary:after {background:white;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;flex:none;color:#1a2536;font-size:23px}
+#faq details p {font-size:16px;padding-bottom:6px}
+[data-theme=dark] #faq details,[data-theme=dark] .pair article {background:#282d36;color:white}
+[data-theme=dark] .pair p {color:#ccd7ea}
+[data-theme=dark] .answers span {color:#9ac7ff}
+@media(max-width:800px){
+ main .pair {grid-template-columns:minmax(0,1fr)}
+ .answers {grid-template-columns:1fr;gap:16px;margin:32px 0}
+ .answers h3 span {display:inline-block;font-size:34px;margin-right:14px}
+ #faq details {padding:12px 14px}
+ #faq summary {font-size:16px;gap:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #pane {transition:width .38s ease,left .38s ease}
+ #faq details[open] p {animation:revealAnswer .2s ease-out}
+ @keyframes revealAnswer {from{opacity:0;transform:translateY(-5px)}}
+}
+
+#faq h2 {font:400 clamp(44px,5vw,68px)/1.1 "Muzu Pixel",serif;letter-spacing:0}

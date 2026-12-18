@@ -1,6 +1,7 @@
 (() => {
   const get = id => document.getElementById(id);
   const category = get('category'), query = get('query');
+  if (category) {
   let entries = [], all = false;
   const system = /Windows colors|History •|History settings|Calculator|Timers|Sound mixer|Folder Options|Paint|Storage and|Uninstall apps|Store updates|Recycle Bin|terminal in folder|Desktop folder|Show file in Explorer/i;
   function render() {
@@ -31,6 +32,8 @@
   category.onchange=query.oninput=()=>{all=false;render()};
   get('clear').onclick=()=>{category.value=query.value='';all=false;render();query.focus()};
   get('more').onclick=()=>{all=!all;render();if(!all)get('catalog').scrollIntoView()};
+  }
+  if (!get("ink")) return;
   const boxes = [...document.querySelectorAll('.duplicates input')];
   boxes.forEach(box=>box.onchange=()=>{
     const n=boxes.filter(b=>b.checked).length;

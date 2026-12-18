@@ -1,5 +1,5 @@
 ﻿(() => {
-  let dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  let dark = false;
   try {
     const saved = localStorage.getItem('muzu-theme');
     if (saved !== null) dark = saved === 'dark';
@@ -7,7 +7,7 @@
   function apply() {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     document.getElementById('theme')?.setAttribute('aria-pressed', String(dark));
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#111722':'#fbfcfe');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#181a1e':'#fbfcfe');
   }
   apply();
   addEventListener('DOMContentLoaded',()=>{

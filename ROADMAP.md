@@ -2,9 +2,11 @@
 
 ## Windows app first
 
-- [ ] Inventory **every tool on [Luma Ring](https://lumaring.app/)** including nested actions, guides and utilities. Compare with [Zlurp](https://zlurp.app/) and the 102 current launcher entries in site/actions.json. Track implemented, partial, missing, Windows equivalent and tested status. Reimplement each applicable tool originally for Windows. The public demos are references, not source code.
+See the [public feature comparison](docs/LUMARING-FEATURES.md) for covered workflows, gaps and verification notes.
+
+- [ ] Inventory **every tool on [Luma Ring](https://lumaring.app/)** including nested actions, guides and utilities. Compare with [Zlurp](https://zlurp.app/) and the current launcher entries in site/actions.json. Track implemented, partial, missing, Windows equivalent and tested status. Reimplement each applicable tool originally for Windows. The public demos are references, not source code.
 - [ ] Review photos, background removal and replacement, QR reading, annotations, privacy redaction, PDF signing and filling, video and audio tools, archives, focus, keyboard cleaning, folder organization with preview and undo, uninstall and utility controls. This is a starting list, not the full inventory.
-- [ ] Keep native .NET 10 Windows UI and local processing. Measure cold launch, idle RAM and job costs. Verify all actions live including optional dependencies. The current 97 checks and tests/live.py cover only part of the app. See README for commands. Regenerate the catalog with dotnet run --project tests -- --catalog.
+- [ ] Keep native .NET 10 Windows UI and local processing. Measure cold launch, idle RAM and job costs. Verify all actions live including optional dependencies. The automated checks and tests/live.py cover only part of the app. See README for commands. Regenerate the catalog with dotnet run --project tests -- --catalog.
 - [ ] Compare app and website separately with both references using consistent scoring out of ten. Aim for 9.5 or higher. Record actual scores, evidence and unverified behavior.
 
 ## Website polish

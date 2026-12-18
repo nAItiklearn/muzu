@@ -18,6 +18,7 @@
   }).join('');
   const media=matchMedia('(prefers-reduced-motion: reduce)');
   if (!window.gsap || media.matches) return;
+  document.querySelector(".orbit").classList.add("running");
   const tl=gsap.timeline({defaults:{ease:'power3.out'}});
   tl.from('.instrument',{scale:.84,rotate:-14,opacity:0,duration:.86})
     .from('.photo-card',{x:-32,opacity:0,rotate:-19,duration:.6},.22)
@@ -32,5 +33,11 @@
     .to('.arrow',{opacity:0,duration:.25},3.45)
     .fromTo('.saved',{opacity:0,y:14},{opacity:1,y:0,duration:.5},3.65)
     .to('.photo-card',{opacity:1,xPercent:0,yPercent:0,scale:1,rotate:-9,duration:.72},3.85);
-  media.addEventListener('change',()=>{if(media.matches)tl.progress(1);});
+  const replay=document.querySelector('.hero .replay');
+  replay.hidden=false;
+  replay.onclick=()=>tl.restart();
+  media.addEventListener('change',()=>{
+    replay.hidden=media.matches;
+    if(media.matches)tl.progress(1);
+  });
 })();

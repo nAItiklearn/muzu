@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbfaf4">
+<title>Live demos — Muzu</title>
+<meta name="description" content="A free open-source Windows utility. Convert files, arrange windows and capture text from a wheel at your pointer.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<script src="gsap.min.js" defer></script>
+<script src="site.js" defer></script>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="hero.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+<link rel="stylesheet" href="tools.css"><script src="tools.js" defer></script>
+<script src="examples.js" defer></script>
+<link rel="stylesheet" href="pdf.css"><script src="pdf.js" defer></script>
+<link rel="preload" href="muzu-pixel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<script src="playground.js" defer></script>
+<link rel="stylesheet" href="pages.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="brand" href="index.html"><img width="34" height="34" src="mark.svg" alt="">muzu</a>
+<nav aria-label="Main"><a href="index.html">Home</a><a href="tools.html">Tools</a><a href="demos.html" aria-current="page">Live demos</a><a href="help.html">Help</a></nav>
+<div class="actions"><button type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></g></svg></button><a class="github" href="https://github.com/nAItiklearn/muzu">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
+<main id="main">
+<div class="page-heading wrap"><h1>Live demos.</h1><div class="jump"><a href="#examples">Try a tool</a><a href="#pdf-preview">PDF pages</a><a href="#guide">JPEG export</a></div><div class="wildlife" aria-hidden="true">
+<svg viewBox="0 0 1 1" width="0" height="0"><defs>
+<g id="duck"><path fill="#e58c29" d="M8 16h2v3h2v1H8zM14 16h2v3h2v1h-4zM17 7h5v2h-5z"/>
+<path fill="currentColor" d="M1 10h3v2h6V5h2V3h5v2h2v5h-4v6h-2v2H5v-2H3v-2H1z"/>
+<path fill="#22243c" d="M15 5h2v2h-2z"/><path fill="#000" opacity=".18" d="M5 12h7v3h-2v1H6v-2H5z"/></g>
+<g id="bunny"><path fill="currentColor" d="M0 14h3v-2h2v-2h5V1h3v7h2V0h3v8h2v2h2v4h-2v2h-4v3h2v1H4v-3H0z"/>
+<path fill="#fff" opacity=".77" d="M11 2h1v5h-1zM16 2h1v5h-1zM12 15h4v4h-4zM2 13h2v3H2z"/><path fill="#22243c" d="M17 10h2v2h-2zM21 13h2v1h-2z"/><path fill="#000" opacity=".14" d="M5 15h2v-2h3v3h1v2H5z"/></g>
+</defs></svg>
+<svg viewBox="0 0 23 20"><use href="#bunny"/></svg><svg viewBox="0 0 23 20"><use href="#duck"/></svg>
+<svg viewBox="0 0 23 20"><use href="#duck"/></svg><svg viewBox="0 0 23 20"><use href="#bunny"/></svg>
+</div></div>
+<section class="wrap examples" id="examples">
+<h2>Try the tools.</h2>
+<p>Snap a window, edit JSON or rearrange sample pages. Your files stay in this tab.</p>
+<div class="pair workshops">
+<article><h3>Snap a window</h3><p>Pick a position to preview your desktop.</p>
+<div class="scene snap">
+<div class="monitor" aria-hidden="true"><div id="pane"><div>Trip notes</div><b>Day 01</b><span>Lake trail</span></div></div>
+<div class="commands" role="group" aria-label="Window position">
+<button data-snap="0,50">Left half</button><button data-snap="33.333,33.333">Middle third</button><button data-snap="50,50">Right half</button><button data-snap="0,100">Maximize</button>
+</div></div></article>
+<article><h3>Clean up JSON</h3><p>Paste a snippet or edit the sample here.</p>
+<div class="scene tidy">
+<textarea id="snippet" aria-label="JSON editor" spellcheck="false" maxlength="50000">{"trip":"Lake trail","stops":["Forest","Summit"],"days":2}</textarea>
+<output id="json-result" role="status"></output>
+<div class="commands"><button id="pretty">Format</button><button id="compact">Minify</button><button id="original">Reset</button></div>
+</div></article></div>
+<article id="pdf-preview" aria-labelledby="pdf-title">
+<div class="pdf-heading"><div><h3 id="pdf-title">Arrange PDF pages</h3>
+<p>Preview only. Select a page to move or remove it.</p></div>
+<button type="button" id="pdf-reset">Reset</button></div>
+<div class="pdf-pages" role="group" aria-label="Sample pages in reading order"></div>
+<div class="pdf-controls">
+<button type="button" id="pdf-left">Move left</button>
+<button type="button" id="pdf-right">Move right</button>
+<button type="button" id="pdf-remove">Remove</button>
+<label><input type="checkbox" id="pdf-number"> Number PDF pages</label>
+</div>
+<p id="pdf-state" role="status"></p>
+</article>
+<div class="pair">
+<article>
+<div class="scene transform">
+<canvas id="edit" width="600" height="400" aria-label="Preview of the canyon photo"></canvas>
+<div class="commands"><button id="crop" aria-pressed="false">Square crop</button><button id="rotate">Rotate</button><button id="mirror" aria-pressed="false">Mirror</button><button id="restore">Reset</button></div>
+</div>
+<h3>Reframe a photo</h3><p id="dimensions" role="status">Try a square crop or rotate the image.</p>
+</article>
+<article><div class="scene verify">
+<div class="sheet"><small>SHA-256 checksum</small>
+<label for="hashFile">Choose a file up to 20 MB</label>
+<input id="hashFile" type="file">
+<output id="digest" for="hashFile">Preparing sample…</output>
+<button id="hashSample">Use lake.jpg</button></div></div>
+<h3>Check a download</h3><p>Compare this fingerprint with the publisher’s checksum. Your file stays in this tab.</p></article>
+</div>
+<div class="pair">
+<article><div class="scene duplicates">
+<div class="sheet"><small>Duplicate files</small><strong id="space" aria-live="polite">0 MB selected</strong>
+<label><input type="checkbox" value="12"> Archive / Lake.jpg <span>12 MB</span></label>
+<label><input type="checkbox" value="12"> Photos / Lake.jpg <span>12 MB</span></label>
+<label><input type="checkbox" value="12"> Desktop / Lake.jpg <span>12 MB</span></label>
+</div></div><h3>Keep the copy you want</h3><p>Select up to two identical copies to estimate the space you could recover.</p></article>
+<article><div class="scene ink"><div class="sheet"><small>Field trip permission</small><div class="lines"></div>
+<canvas id="ink" width="700" height="164" aria-label="Draw a practice mark here"></canvas>
+<button id="undoInk">Undo stroke</button><button id="drawInk">Show example</button></div></div>
+<h3>Ink on a PDF</h3><p>Draw a practice mark, then undo it. The desktop app saves a separate PDF.</p></article>
+</div></section>
+<section id="guide">
+<div class="wrap">
+<div class="studiohead">
+<div><h2>Fit the upload limit.</h2><p>Try the JPEG tool in your browser. Your photo stays on this device.</p></div>
+</div>
+<div class="lab">
+<div class="sample">
+<img id="picture" src="lake.jpg" width="1600" height="1067" alt="Mountain landscape sample">
+<span id="caption">lake.jpg</span>
+<label for="photo" class="upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10l7-7 7 7M12 3v13M3 15v6h18v-6"/></svg>Choose image</label>
+<input type="file" aria-label="Choose JPEG or PNG" id="photo" accept="image/png,image/jpeg">
+</div>
+<div class="controls">
+<div id="samples" role="group" aria-label="Try a photo"></div>
+<div class="editTitle"><h3>JPEG export</h3><button id="reset" type="button">Reset</button></div>
+<fieldset><legend>Target size</legend>
+<label><input type="radio" name="limit" value="50">50 KB</label>
+<label><input type="radio" name="limit" value="100" checked>100 KB</label>
+<label><input type="radio" name="limit" value="250">250 KB</label>
+</fieldset>
+<div class="meter"><span></span></div>
+<div id="stats" role="status">Preparing preview…</div>
+<a id="save" download="muzu.jpg">Download JPEG <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<h3 class="desktopGuide">On Windows</h3>
+<div class="steps">
+<article><div class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div><h3>Open at your cursor</h3><p>Run Muzu, then press the shortcut from your desktop. You can also open it from the system tray.</p></article>
+<article><div class="file"><span>JPG</span>hillside.jpg</div><h3>Drop a photo</h3><p>Drag it onto the wheel. Muzu filters the list to tools that work with that file type.</p></article>
+<article><div class="limit">100 <i>KB</i><span>↓</span></div><h3>Choose a limit</h3><p>Pick Fit JPEG to KB and enter the size. Muzu adjusts quality and dimensions, saving a copy next to the original.</p></article>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<div class="wrap columns">
+<div><a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">muzu</a><p>A Windows toolbox.<br>Made for the small jobs.</p></div>
+<div><h3>Explore</h3><a href="index.html">Home</a><a href="tools.html">All tools</a><a href="demos.html">Live demos</a><a href="help.html">Setup &amp; help</a><a href="help.html#faq">Questions</a></div>
+<div><h3>Project</h3><a href="https://github.com/nAItiklearn/muzu">Source code ↗</a><a href="https://github.com/nAItiklearn/muzu/issues">Report a bug ↗</a><a href="notices.html">Licenses</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+<div><h3>Get Muzu</h3><a href="Muzu-win-x64.zip" download>Windows x64 ↓</a><a href="https://github.com/nAItiklearn/muzu#build">Build it yourself ↗</a><a href="SHA256SUMS.txt">Verify download</a></div>
+</div>
+<div class="end"><span aria-hidden="true">muzu</span><a href="#top">Back to top ↑</a></div>
+</footer>
+</body></html>

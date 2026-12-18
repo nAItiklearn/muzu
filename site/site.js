@@ -1,3 +1,5 @@
+const el = id => document.getElementById(id);
+if (el('targets')) {
 const groups = [
   ['Files', 'Drop a folder to zip it, shrink a photo to fit a form, or combine a stack of scans into a PDF.'],
   ['Windows', 'Put two documents side by side or give a reference window a third of the screen. Open the wheel with the shortcut to target your active window.'],
@@ -8,7 +10,6 @@ const groups = [
   ['Care', 'Inspect your largest files or find identical copies in a folder. You pick what goes to the Recycle Bin.'],
   ['Settings', 'Turn on a floating drop target, check where FFmpeg is installed or look up the keyboard controls.']
 ];
-const el = id => document.getElementById(id);
 let current = 0;
 const buttons = groups.map(([label],i) => {
   const button = document.createElement('button');
@@ -34,9 +35,10 @@ function select(index) {
 el('prev').onclick = () => select(current-1);
 el('next').onclick = () => select(current+1);
 select(0);
+}
 
 if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  gsap.from('.intro > *', {opacity:0, y:16, duration:.7, stagger:.08, ease:'power3.out'});
+  if (el('dial')) gsap.from('.intro > *', {opacity:0, y:16, duration:.7, stagger:.08, ease:'power3.out'});
 
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -45,9 +47,10 @@ if (window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
       observer.unobserve(entry.target);
     }
   }, {threshold:.12});
-  document.querySelectorAll('.visual, .steps article, .columns, .end span').forEach(node=>observer.observe(node));
+  document.querySelectorAll('.visual, .steps article, .columns, .end span, .pair article, .lab, .facts').forEach(node=>observer.observe(node));
 }
 
+if (el('picture')) {
 // Keep the original in memory only for this tab. A newer selection invalidates pending encodes.
 let revision = 0;
 let original = el('picture');
@@ -156,3 +159,5 @@ el('photo').onchange = async event => {
 };
 document.querySelectorAll('[name=limit]').forEach(input => input.onchange = preview);
 choosePhoto(0);
+
+}

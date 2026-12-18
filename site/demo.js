@@ -6,7 +6,7 @@
   const scenes = [
     ['Drop a photo on Muzu and choose a size limit. The original stays in place.', 'JPEG copy', 'Fit JPEG to KB', 'Resize width', 'Saved a copy under 100 KB'],
     ['Open the wheel over Explorer. Choose Windows, then Left half to make room for notes.', 'Center', 'Left half', 'Right half', 'Explorer moved to the left'],
-    ['Choose Capture, then Read text. Drag across the words to copy them to the clipboard.', 'Save region', 'Read text · OCR', 'Pick color', 'Copied “Meet at the lake”']
+    ['Choose Capture, then Read text. Drag across the words, then confirm before copying.', 'Save region', 'Read text · OCR', 'Pick color', 'Copied “Meet at the lake”']
   ];
   let current = 0;
   let timeline;
