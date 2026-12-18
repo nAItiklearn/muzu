@@ -7,31 +7,67 @@ namespace Muzu;
 
 sealed partial class Launcher
 {
+    internal sealed class CaptureOverlay : Form
+    {
+        internal CaptureOverlay()
+        {
+            AutoScaleMode = AutoScaleMode.None;
+            DoubleBuffered = true;
+            SetStyle(ControlStyles.Opaque, true);
+        }
+
+        internal void RefreshEdges(Rectangle before, Rectangle after)
+        {
+            if (before == after) return;
+            // Include both outlines, even when the pointer crosses the drag origin.
+            Rectangle outer = Rectangle.Inflate(Rectangle.Union(before, after), 2, 2);
+            Rectangle inner = Rectangle.Inflate(Rectangle.Intersect(before, after), -2, -2);
+            if (inner.Width <= 0 || inner.Height <= 0) { Invalidate(outer); return; }
+            using var changed = new Region(outer);
+            changed.Exclude(inner);
+            Invalidate(changed);
+        }
+    }
+
+    internal static Rectangle DragArea(Rectangle bounds, Point anchor, Point end) =>
+        Rectangle.Intersect(bounds, Rectangle.FromLTRB(Math.Min(anchor.X, end.X), Math.Min(anchor.Y, end.Y),
+            Math.Max(anchor.X, end.X), Math.Max(anchor.Y, end.Y)));
+
+    internal static void PaintSelection(Graphics g, Rectangle clip, Bitmap bitmap, Bitmap? dim, Rectangle area)
+    {
+        var frame = dim ?? bitmap;
+        g.DrawImage(frame, clip, clip, GraphicsUnit.Pixel);
+        if (dim == null || area.Width <= 0 || area.Height <= 0) return;
+        var visible = Rectangle.Intersect(clip, area);
+        if (visible.Width > 0 && visible.Height > 0) g.DrawImage(bitmap, visible, visible, GraphicsUnit.Pixel);
+        g.DrawRectangle(Pens.White, area);
+    }
+
     async Task CaptureRegion(string mode)
     {
-        await Task.Delay(220);
+        await Task.Delay(80);
         Rectangle screen = Screen.FromPoint(Cursor.Position).Bounds;
-        using var bitmap = new Bitmap(screen.Width, screen.Height);
+        using var bitmap = new Bitmap(screen.Width, screen.Height, PixelFormat.Format32bppPArgb);
         using (var g = Graphics.FromImage(bitmap)) g.CopyFromScreen(screen.Location, Point.Empty, screen.Size);
-        using var box = new Form { StartPosition = FormStartPosition.Manual, FormBorderStyle = FormBorderStyle.None, Bounds = screen, TopMost = true, Cursor = Cursors.Cross, ShowInTaskbar = false, KeyPreview = true };
-        box.BackgroundImage = bitmap;
+        using var box = new CaptureOverlay { StartPosition = FormStartPosition.Manual, FormBorderStyle = FormBorderStyle.None, Bounds = screen, TopMost = true, Cursor = Cursors.Cross, ShowInTaskbar = false, KeyPreview = true };
+        bool redacting = mode.StartsWith("Redact"), picking = mode.StartsWith("Pick");
+        using var dim = redacting ? null : (Bitmap)bitmap.Clone();
+        if (dim != null)
+        {
+            using var graphics = Graphics.FromImage(dim);
+            using var shade = new SolidBrush(Color.FromArgb(110, 12, 23, 41));
+            graphics.FillRectangle(shade, 0, 0, dim.Width, dim.Height);
+        }
         Rectangle selection = Rectangle.Empty;
         Point anchor = Point.Empty;
-        bool selecting = false, redacting = false;
+        bool selecting = false;
         var masks = new List<Rectangle>();
         box.Paint += (_, e) =>
         {
             var g = e.Graphics;
-            using var shade = new SolidBrush(Color.FromArgb(110, 12, 23, 41));
-            if (!redacting)
+            PaintSelection(g, e.ClipRectangle, bitmap, dim, selection);
+            if (redacting)
             {
-                g.FillRectangle(shade, box.ClientRectangle);
-                if (!selection.IsEmpty) g.DrawImage(bitmap, selection, selection, GraphicsUnit.Pixel);
-                g.DrawRectangle(Pens.White, selection);
-            }
-            else
-            {
-                g.DrawImageUnscaled(bitmap, Point.Empty);
                 foreach (var mask in masks) g.FillRectangle(Brushes.Black, mask);
                 if (selecting) g.FillRectangle(Brushes.Black, selection);
             }
@@ -48,20 +84,31 @@ sealed partial class Launcher
                 selection = new Rectangle(Point.Empty, bitmap.Size); box.DialogResult = DialogResult.OK;
             }
         };
-        redacting = mode.StartsWith("Redact");
-        box.MouseDown += (_, e) => { anchor = e.Location; selecting = true; };
+        box.MouseDown += (_, e) =>
+        {
+            if (e.Button != MouseButtons.Left) return;
+            anchor = e.Location;
+            selecting = true;
+            box.Capture = true;
+        };
         box.MouseMove += (_, e) =>
         {
-            if (!selecting) return;
-            selection = Rectangle.Intersect(box.ClientRectangle, Rectangle.FromLTRB(Math.Min(anchor.X, e.X), Math.Min(anchor.Y, e.Y), Math.Max(anchor.X, e.X), Math.Max(anchor.Y, e.Y)));
-            box.Invalidate();
+            if (!selecting || picking) return;
+            var next = DragArea(box.ClientRectangle, anchor, e.Location);
+            box.RefreshEdges(selection, next);
+            selection = next;
         };
         box.MouseUp += (_, e) =>
         {
+            if (!selecting || e.Button != MouseButtons.Left) return;
             selecting = false;
-            if (mode.StartsWith("Pick")) selection = new Rectangle(anchor, new Size(1, 1));
+            box.Capture = false;
+            // The release can arrive ahead of the last coalesced mouse move.
+            var final = picking ? new Rectangle(anchor, new Size(1, 1)) : DragArea(box.ClientRectangle, anchor, e.Location);
+            box.RefreshEdges(selection, final);
+            selection = final;
             if (selection.Width < 1 || selection.Height < 1) return;
-            if (redacting) { masks.Add(selection); selection = Rectangle.Empty; box.Invalidate(); }
+            if (redacting) { masks.Add(selection); selection = Rectangle.Empty; }
             else box.DialogResult = DialogResult.OK;
         };
         if (box.ShowDialog() != DialogResult.OK) return;

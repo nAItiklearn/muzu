@@ -111,6 +111,23 @@ def documents():
         assert raw.startswith(b"%PDF") and (action!="Protect PDF" or b"/Encrypt" in raw)
         record(action,len(raw))
 
+def page_test():
+    from PyPDF2 import PdfReader
+    pdf = dest / "three-pages.pdf"
+    images = [Image.new("RGB", (width, 512), color) for width, color in
+              [(400, "lavender"), (500, "peachpuff"), (600, "powderblue")]]
+    images[0].save(pdf, save_all=True, append_images=images[1:])
+    arranged = run("Arrange PDF pages", [pdf], ["3, 1"])
+    pages = PdfReader(arranged).pages
+    assert [int(p.mediabox.width) for p in pages] == [600, 400]
+    record("Arrange PDF pages", "kept 3 then 1")
+    stamped = run("Number PDF pages", [arranged], ["yes"])
+    pages = PdfReader(stamped).pages
+    assert len(pages) == 2
+    for i, page in enumerate(pages, 1):
+        assert f"{i}/2" in page.extract_text().replace(" ", "")
+    record("Number PDF pages", "read both stamped footers")
+
 def media_test():
     movie=dest/"scene.mp4"
     subprocess.run([engine,"-loglevel","error","-loop","1","-i",photos[0],"-f","lavfi","-i","sine=frequency=300:duration=3","-t","3","-vf","scale=640:400","-pix_fmt","yuv420p","-c:v","libx264","-c:a","aac",movie],check=True)
@@ -134,4 +151,4 @@ def media_test():
 
 if __name__=="__main__":
     for group in sys.argv[1:]:
-        {"photos":photos_test,"documents":documents,"media":media_test}[group]()
+        {"pages":page_test,"photos":photos_test,"documents":documents,"media":media_test}[group]()

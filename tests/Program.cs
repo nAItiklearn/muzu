@@ -28,6 +28,29 @@ class Checks
                 using var saved = new Bitmap(PathFor("mask.png"));
                 Check(saved.GetPixel(0, 0).ToArgb() == Color.Black.ToArgb() && saved.GetPixel(7, 7).ToArgb() == Color.Black.ToArgb() && saved.GetPixel(4, 4).A == 0, "saved redaction pixels");
             }
+            var bounds = new Rectangle(0, 0, 1920, 1080);
+            Check(Launcher.DragArea(bounds, new Point(1800, 900), new Point(-50, 80)) ==
+                new Rectangle(0, 80, 1800, 820), "reverse drag clips at monitor");
+            Check(Launcher.DragArea(bounds, new Point(1, 1), new Point(1920, 1080)).Size ==
+                new Size(1919, 1079), "drag release at far corner");
+            using (var image = new Bitmap(1920, 1080, PixelFormat.Format32bppPArgb))
+            using (var dim = new Bitmap(1920, 1080, PixelFormat.Format32bppPArgb))
+            using (var output = new Bitmap(1920, 1080))
+            using (var g = Graphics.FromImage(output))
+            {
+                using (var layer = Graphics.FromImage(image)) layer.Clear(Color.Coral);
+                using (var layer = Graphics.FromImage(dim)) layer.Clear(Color.Navy);
+                Launcher.PaintSelection(g, bounds, image, dim, Rectangle.Empty);
+                var timer = System.Diagnostics.Stopwatch.StartNew();
+                for (int x = 100; x <= 1600; x += 5)
+                    Launcher.PaintSelection(g, new Rectangle(x-6, 0, 9, 1080), image, dim, new Rectangle(99, 30, x-99, 900));
+                Console.WriteLine($"301 synthetic edge repaints in {timer.ElapsedMilliseconds} ms");
+                Check(output.GetPixel(1599, 500).ToArgb() == Color.Coral.ToArgb() &&
+                    output.GetPixel(1600, 500).ToArgb() == Color.White.ToArgb() &&
+                    output.GetPixel(1601, 500).ToArgb() == Color.Navy.ToArgb(), "moving edge has no trails");
+                Launcher.PaintSelection(g, bounds, image, dim, new Rectangle(200, 100, 50, 80));
+                Check(output.GetPixel(1600, 500).ToArgb() == Color.Navy.ToArgb(), "shrinking selection restores shade");
+            }
             if (args.Contains("--ocr"))
             {
                 using var sample = new Bitmap(800, 160);
@@ -219,6 +242,7 @@ class Checks
             Check(Math.Abs(app.Width * 96.0 / app.DeviceDpi - 361) < 2, "compact launcher dimensions");
             Check(app.Opacity >= .94, "readable opacity");
             using var screenshot = new Bitmap(app.Width, app.Height);
+            app.SelectGroup(""); // Keep hover state out of the website screenshot.
             app.DrawToBitmap(screenshot, app.ClientRectangle);
             if (args.Contains("--snapshot")) screenshot.Save("out/launcher.png", ImageFormat.Png);
             var search = app.Controls.OfType<TextBox>().Single();
