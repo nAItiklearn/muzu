@@ -2,6 +2,10 @@
 
 A free, open-source Windows toolbox at your pointer. Early preview for Windows 10 (2004+) and Windows 11. MIT licensed.
 
+## Download
+
+[Windows x64 preview and SHA-256 checksum](https://github.com/nAItiklearn/muzu/releases/tag/v0.1.0-preview.1). Extract the whole ZIP and open Muzu.exe. The preview is unsigned. Verify the downloaded ZIP against the release checksum. FFmpeg is optional and is not included.
+
 ## Run
 
 Install the .NET 10 SDK on Windows and run `dotnet run --project app`. Press **Ctrl + Alt + Space** to open or hide the compact wheel over your working window. Select a section or type to search. Use arrows and Enter, Backspace to go up, Escape to hide. Right-click the tray icon to enable the floating drop target or quit.
@@ -29,7 +33,7 @@ Run `dotnet publish app -c Release -r win-x64 --self-contained true -o out/Muzu`
 
 ## Local site and packaging
 
-With Node.js, npm and .NET 10 installed, run `./package.ps1` in PowerShell. This creates the self-contained ZIP, SHA-256 checksum and a local copy of GSAP for the site. These generated files stay out of Git. Run `python -m http.server 4173 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:4173/. The website is a static local preview. See the notices page for third-party components.
+With Node.js, npm and .NET 10 installed, run `./package.ps1` in PowerShell. Use `./package.ps1 -ReleaseBuild` for a fresh staging directory. This creates the self-contained ZIP, SHA-256 checksum and a local copy of GSAP for the site. These generated files stay out of Git. Run `python -m http.server 4173 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:4173/. The website is a static local preview. See the notices page for third-party components.
 
 Use `dotnet run --project tests -- --media --ocr` to include local OCR and media checks. With no other instance running, `python tests/live.py` drives the packaged launcher and verifies a batch conversion without using your clipboard.
 

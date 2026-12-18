@@ -61,6 +61,14 @@ sealed partial class Launcher
     }
     static void Launch(string path, params string[] args)
     {
+        if (path == "explorer.exe") path = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Windows), path);
+        else if (path is "calc.exe" or "control.exe") path = Path.Combine(Environment.SystemDirectory, path);
+        else if (path == "mspaint.exe")
+        {
+            string classic = Path.Combine(Environment.SystemDirectory, path);
+            path = File.Exists(classic) ? classic : Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                "Microsoft", "WindowsApps", path);
+        }
         var info = new ProcessStartInfo(path) { UseShellExecute = true };
         foreach (string arg in args) info.ArgumentList.Add(arg);
         Process.Start(info)?.Dispose();
@@ -142,7 +150,7 @@ sealed partial class Launcher
             SetForegroundWindow(target);
         });
         Add("Explorer", "Copy paths", () => Clipboard.SetText(string.Join(Environment.NewLine, Selection())));
-        Add("Explorer", "Open terminal in folder", () => Process.Start(new ProcessStartInfo("powershell.exe") { WorkingDirectory = Folder(), UseShellExecute = true, Arguments = "-NoProfile" })?.Dispose());
+        Add("Explorer", "Open terminal in folder", () => Process.Start(new ProcessStartInfo(Path.Combine(Environment.SystemDirectory, "WindowsPowerShell", "v1.0", "powershell.exe")) { WorkingDirectory = Folder(), UseShellExecute = false, Arguments = "-NoProfile" })?.Dispose());
         Add("Explorer", "Create text file", () =>
         {
             using var d = new SaveFileDialog { FileName = "Note.txt", Filter = "Text|*.txt" };

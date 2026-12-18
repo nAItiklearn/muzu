@@ -11,6 +11,8 @@ See the [public feature comparison](docs/LUMARING-FEATURES.md) for covered workf
 
 ## Website polish
 
+- [ ] Next session, use the private main-theme-demo reference when available. Animate a laptop lid opening and demonstrate key Muzu workflows on its screen. Keep a static reduced-motion option and the current separate demos page.
+
 - [ ] Preserve the illustrated footer, animated product hero, light/dark theme and three Explorer demo scenes. Check layout stability, motion, accessibility and responsive sizing after each change. Use Unslop, frontend design, GSAP and browser QA.
 - [ ] Review all private root screenshots, especially demo-image-ref and the 15xx series. Add genuinely interactive tool examples such as duplicate selection with a live space estimate, PDF ink, masking, focus and undo. Label simulations clearly.
 - [x] Add a searchable action directory and measured stats from the exported catalog and test run. Separate settings and Windows shortcuts from native tools. Avoid invented user or performance figures.

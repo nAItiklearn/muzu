@@ -65,14 +65,16 @@ def query(hwnd, term):
     return edit
 
 
+import os
 import sys
 import json
 import math
 if __name__ == "__main__":
+    binary = Path(os.environ.get("MUZU_TEST_BINARY", root / "out/Muzu/Muzu.exe"))
     watch = "--watch" in sys.argv
     if watch:
         user.SetProcessDPIAware()
-        exe = root / "out/Muzu/Muzu.exe"
+        exe = binary
         process = Popen([str(exe)])
         main = wait_for(launcher)
         sleep(3)
@@ -125,7 +127,7 @@ if __name__ == "__main__":
         second = path.with_name("second.png")
         copyfile(path, second)
         started = monotonic()
-        process = Popen([str(root / "out/Muzu/Muzu.exe"), str(path), str(second)])
+        process = Popen([str(binary), str(path), str(second)])
         try:
             main = wait_for(launcher)
             print("Launcher visible after", round(monotonic()-started, 2), "s")

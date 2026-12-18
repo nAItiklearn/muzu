@@ -19,7 +19,7 @@ engine = next((Path(os.environ["LOCALAPPDATA"])/"Microsoft/WinGet/Packages").glo
 probe = engine.with_name("ffprobe.exe")
 catalog = json.loads((root/"site/actions.json").read_text())["Files"]
 photos = [root/"site"/f"{name}.jpg" for name in ("lake","forest","trail")]
-exe = root/"out/Muzu/Muzu.exe"
+exe = Path(os.environ.get("MUZU_TEST_BINARY", root/"out/Muzu/Muzu.exe"))
 
 def run(label, inputs, answers=()):
     folder=dest/label.replace("/","-")
