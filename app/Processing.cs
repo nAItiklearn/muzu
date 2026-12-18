@@ -1,4 +1,4 @@
-﻿using System.Diagnostics;
+using System.Diagnostics;
 using System.IO.Compression;
 using System.Drawing.Imaging;
 using System.Drawing.Drawing2D;
@@ -37,6 +37,51 @@ internal static class Processing
                 try{File.Move(temp,file);return file;}catch(IOException)when(File.Exists(file)){}
             }
         }finally{if(File.Exists(temp))File.Delete(temp);}
+    }
+
+    internal static void Json(string path,string output,string label)
+    {
+        using var stream=File.Create(output);
+        using var writer=new System.Text.Json.Utf8JsonWriter(stream,new(){Indented=label!="Minify JSON"});
+        if(label=="Table to JSON"){
+            using var csv=new Microsoft.VisualBasic.FileIO.TextFieldParser(path);
+            csv.SetDelimiters(Path.GetExtension(path).ToLowerInvariant()==".tsv"?"\t":",");
+            csv.TrimWhiteSpace=false;
+            string[] keys=csv.ReadFields()??throw new IOException("Missing column names.");
+            if(keys.Any(string.IsNullOrWhiteSpace)||keys.Distinct().Count()!=keys.Length)
+                throw new IOException("Use unique, nonempty column names.");
+            writer.WriteStartArray();
+            while(!csv.EndOfData){
+                var row=csv.ReadFields();
+                if(row?.Length!=keys.Length)throw new IOException("Inconsistent column count.");
+                writer.WriteStartObject();
+                for(int i=0;i<keys.Length;i++)writer.WriteString(keys[i],row[i]);
+                writer.WriteEndObject();
+            }
+            writer.WriteEndArray();
+        }else{
+            using var source=File.OpenRead(path);
+            using var document=System.Text.Json.JsonDocument.Parse(source);
+            document.WriteTo(writer);
+        }
+    }
+
+    internal static void Collage(string[] files,string output)
+    {
+        if(files.Length is <2 or >36)throw new ArgumentException("Choose 2 to 36 photos.");
+        int columns=(int)Math.Ceiling(Math.Sqrt(files.Length));
+        int rows=(files.Length+columns-1)/columns;
+        using var canvas=new Bitmap(columns*640,rows*640);
+        using var g=Graphics.FromImage(canvas);
+        g.Clear(Color.White);
+        g.InterpolationMode=InterpolationMode.HighQualityBicubic;
+        for(int i=0;i<files.Length;i++){
+            using var image=Image.FromFile(files[i]);
+            int side=Math.Min(image.Width,image.Height);
+            g.DrawImage(image,new Rectangle(i%columns*640+6,i/columns*640+6,628,628),
+                new Rectangle((image.Width-side)/2,(image.Height-side)/2,side,side),GraphicsUnit.Pixel);
+        }
+        canvas.Save(output,ImageFormat.Png);
     }
 
     internal static void Photo(string input,string output,int width=0,long limit=0,string edit="")
@@ -93,7 +138,7 @@ internal static class Processing
                 if(mode=="Extract page"){
                     if(page>original.PageCount)throw new ArgumentException("Page outside this document.");
                     doc.AddPage(original.Pages[page-1]);
-                }else foreach(var p in original.Pages.Cast<PdfPage>()){
+                }else foreach(var p in mode=="Reverse PDF"?original.Pages.Cast<PdfPage>().Reverse():original.Pages.Cast<PdfPage>()){
                     var added=doc.AddPage(p);
                     if(mode=="Rotate PDF")added.Rotate=(added.Rotate+90)%360;
                 }
@@ -137,6 +182,15 @@ internal static class Processing
             throw new IOException("Archive exceeds the 4 GB or 20,000 entry extraction limit.");
         if(zip.Entries.Any(e=>e.FullName.Contains(':')||e.FullName.Replace('\\','/').Split('/').Contains("..")||Path.IsPathRooted(e.FullName)))
             throw new IOException("Unexpected archive path.");
-        zip.ExtractToDirectory(dest);return dest;
+        var staging=Path.Combine(Path.GetDirectoryName(dest)!,".muzu-"+Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(staging);
+        try{
+            zip.ExtractToDirectory(staging);
+            Directory.Move(staging,dest);
+            return dest;
+        }catch{
+            if(Directory.Exists(staging))Directory.Delete(staging,true);
+            throw;
+        }
     }
 }

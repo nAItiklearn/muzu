@@ -1,4 +1,4 @@
-﻿using System.Drawing.Imaging;
+using System.Drawing.Imaging;
 using Windows.Media.Ocr;
 using Windows.Graphics.Imaging;
 using Windows.Storage.Streams;
@@ -38,7 +38,7 @@ sealed partial class Launcher
         box.KeyDown+=(_,e)=>{
             if(e.KeyCode==Keys.Escape)box.Close();
             if(redacting&&e.KeyCode==Keys.Back&&masks.Count>0){masks.RemoveAt(masks.Count-1);box.Invalidate();}
-            if(redacting&&e.KeyCode==Keys.Enter&&masks.Count>0){
+            if(redacting&&e.KeyCode==Keys.Enter&&CanSaveMasks(selecting,masks.Count)){
                 selection=new Rectangle(Point.Empty,bitmap.Size);box.DialogResult=DialogResult.OK;
             }
         };
@@ -62,9 +62,24 @@ sealed partial class Launcher
             Clipboard.SetText($"#{c.R:X2}{c.G:X2}{c.B:X2}");return;
         }
         using var image=bitmap.Clone(selection,PixelFormat.Format32bppArgb);
-        if(redacting)using(var g=Graphics.FromImage(image))foreach(var mask in masks)g.FillRectangle(Brushes.Black,mask);
+        if(redacting)ApplyMasks(image,masks);
         if(mode.StartsWith("Copy")){Clipboard.SetImage(image);return;}
         if(mode.StartsWith("Read")){
+            await Recognize(image);return;
+        }
+        using var save=new SaveFileDialog{FileName=$"Muzu {DateTime.Now:yyyyMMdd-HHmmss}.png",Filter="PNG image|*.png"};
+        if(save.ShowDialog()!=DialogResult.OK)return;
+        using(var output=File.Open(save.FileName,FileMode.CreateNew))image.Save(output,ImageFormat.Png);
+        if(mode.StartsWith("Annotate"))Launch("mspaint.exe",save.FileName);
+    }
+    internal static bool CanSaveMasks(bool dragging,int count)=>!dragging&&count>0;
+    internal static void ApplyMasks(Bitmap image,IEnumerable<Rectangle> masks)
+    {
+        using var g=Graphics.FromImage(image);
+        foreach(var mask in masks)g.FillRectangle(Brushes.Black,mask);
+    }
+    static async Task Recognize(Bitmap image)
+    {
             var engine=OcrEngine.TryCreateFromUserProfileLanguages()??throw new InvalidOperationException("Install an OCR language in Windows Settings.");
             using var data=new MemoryStream();image.Save(data,ImageFormat.Png);data.Position=0;
             using var stream=data.AsRandomAccessStream();
@@ -72,12 +87,6 @@ sealed partial class Launcher
             using var pixels=await decoder.GetSoftwareBitmapAsync();
             var result=await engine.RecognizeAsync(pixels);
             if(string.IsNullOrWhiteSpace(result.Text))throw new InvalidOperationException("No text detected.");
-            Clipboard.SetText(result.Text);MessageBox.Show("Copied text\n\n"+result.Text.Truncate(300),"Muzu");return;
-        }
-        using var save=new SaveFileDialog{FileName=$"Muzu {DateTime.Now:yyyyMMdd-HHmmss}.png",Filter="PNG image|*.png"};
-        if(save.ShowDialog()!=DialogResult.OK)return;
-        using(var output=File.Open(save.FileName,FileMode.CreateNew))image.Save(output,ImageFormat.Png);
-        if(mode.StartsWith("Annotate"))Launch("mspaint.exe",save.FileName);
+            Clipboard.SetText(result.Text);MessageBox.Show("Copied text\n\n"+result.Text.Truncate(300),"Muzu");
     }
 }
-

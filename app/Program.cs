@@ -1,4 +1,4 @@
-﻿using System.Runtime.InteropServices;
+using System.Runtime.InteropServices;
 using System.Drawing.Drawing2D;
 
 namespace Muzu;
@@ -34,10 +34,11 @@ sealed partial class Launcher : Form
     string group = "";
     string[] files;
     int hover = -1;
-    bool busy, registered, dragging;
+    internal bool busy;
+    bool registered, dragging;
     IntPtr target;
     float ScaleFactor => ClientSize.Width / 440f;
-    record Tool(string Group, string Label, Func<Task> Run);
+    record Tool(string Group, string Label, Func<Task> Run){public override string ToString()=>Label;}
     [DllImport("user32.dll")] static extern bool RegisterHotKey(IntPtr hwnd,int id,uint mod,uint key);
     [DllImport("user32.dll")] static extern bool UnregisterHotKey(IntPtr hwnd,int id);
     [DllImport("user32.dll")] static extern IntPtr GetForegroundWindow();
@@ -66,7 +67,8 @@ sealed partial class Launcher : Form
         tray.Text = "Muzu   •   Ctrl + Alt + Space";
         menu.Items.Add("Open Muzu",null,(_,_)=>Open());
         menu.Items.Add("Drop target",null,(_,_)=>ToggleDock());
-        menu.Items.Add("Quit Muzu",null,(_,_)=>Close());
+        menu.Items.Add("Quit Muzu",null,(_,_)=>RequestQuit());
+        menu.Opening+=(_,_)=>menu.Items[2].Enabled=!busy;
         tray.ContextMenuStrip = menu; tray.Visible = true;
         tray.MouseClick += (_,e)=> { if(e.Button==MouseButtons.Left) Open(); };
         search.AccessibleName = "Search all tools"; search.PlaceholderText = "Search tools";
@@ -82,6 +84,7 @@ sealed partial class Launcher : Form
             using var brush=new SolidBrush(active?blue:BackColor);
             e.Graphics.FillRectangle(brush,e.Bounds);
             TextRenderer.DrawText(e.Graphics,"   "+t.Label,bold,e.Bounds,active?Color.White:ink,TextFormatFlags.Left|TextFormatFlags.VerticalCenter);
+            if(search.TextLength>0)TextRenderer.DrawText(e.Graphics,t.Group+"   ",small,e.Bounds,active?Color.White:Color.SlateGray,TextFormatFlags.Right|TextFormatFlags.VerticalCenter);
         };
         results.MouseClick += (_,e)=>{if(results.IndexFromPoint(e.Location)>=0) Execute();};
         Controls.AddRange([search,results]);
@@ -97,7 +100,7 @@ sealed partial class Launcher : Form
             else if(e.Y<60*ScaleFactor && e.X>385*ScaleFactor)Hide();
             else if(e.Y<60*ScaleFactor && group!="")SelectGroup("");
             else if(e.Y>405*ScaleFactor && files.Length>0){files=[];SelectGroup("");}
-            else if(!results.Visible && e.Y>160*ScaleFactor && e.Y<295*ScaleFactor) Pick();
+            else if(group=="" && search.TextLength==0 && Math.Abs(e.X/ScaleFactor-220)<75 && Math.Abs(e.Y/ScaleFactor-232)<75) Pick();
         };
     }
 
@@ -148,6 +151,7 @@ sealed partial class Launcher : Form
         {
             foreach(var t in tools.Where(t=>search.TextLength>0?
                 (t.Group+" "+t.Label).Contains(search.Text.Trim(),StringComparison.OrdinalIgnoreCase):t.Group==group)
+                .Where(t=>files.Length==0||t.Group!="Files"||files.All(file=>Supports(file,t.Label)))
                 .OrderByDescending(t=>Priority(t.Label))) results.Items.Add(t);
             if(results.Items.Count>0)results.SelectedIndex=0;
         }
@@ -171,10 +175,13 @@ sealed partial class Launcher : Form
         {
             using var b=new SolidBrush(color);
             using var fmt=new StringFormat{Alignment=StringAlignment.Center,LineAlignment=StringAlignment.Center};
-            g.DrawString(s,font,b,x,y,fmt);
+            using var scaled=new Font(font.FontFamily,font.SizeInPoints*96/72,font.Style,GraphicsUnit.Pixel);
+            g.DrawString(s,scaled,b,x,y,fmt);
         }
-        // Fonts in points already scale with the drawing surface DPI.
         g.PageUnit=GraphicsUnit.Pixel;
+        using var line=new Pen(Color.FromArgb(216,223,237),1);
+        g.DrawLine(line,20,54,420,54);
+        if(search.TextLength==0 && !search.Focused)Label("Search tools",small,Color.SlateGray,217,30);
         Label(group==""?"muzu":"‹  "+group,bold,blue,67,30);
         Label("×",bold,ink,404,30);
         if(group=="" && search.TextLength==0)
@@ -200,6 +207,7 @@ sealed partial class Launcher : Form
 
     protected override bool ProcessCmdKey(ref Message msg,Keys key)
     {
+        if(key==Keys.Delete && search.TextLength==0 && files.Length>0){files=[];SelectGroup("");return true;}
         if(key==Keys.Escape){if(search.TextLength>0||group!="")SelectGroup("");else Hide();return true;}
         if(key==Keys.Enter){if(results.Visible)Execute();else if(search.TextLength==0&&group=="")Pick();return true;}
         if(key is Keys.Up or Keys.Down && results.Visible){results.SelectedIndex=Math.Clamp(results.SelectedIndex+(key==Keys.Up?-1:1),0,results.Items.Count-1);return true;}
@@ -221,6 +229,12 @@ sealed partial class Launcher : Form
         catch(OperationCanceledException){}
         catch(Exception ex){MessageBox.Show(ex.Message,"Muzu",MessageBoxButtons.OK,MessageBoxIcon.Information);}
         finally{busy=false;}
+    }
+
+
+    internal void RequestQuit()
+    {
+        if(!busy)Close();
     }
 
     protected override void OnFormClosed(FormClosedEventArgs e)
