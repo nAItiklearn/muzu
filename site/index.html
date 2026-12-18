@@ -19,6 +19,8 @@
 <link rel="preload" href="muzu-pixel.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="pages.css">
+<link rel="stylesheet" href="overview.css">
+<script src="overview.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
@@ -113,10 +115,57 @@
 <button id="play" type="button">Play demo</button></div>
 <small>Illustrated walkthrough · Try the <a href="demos.html#guide">working JPEG demo</a>.</small>
 </section>
-<div class="jump home-links"><a href="demos.html">Try the live demos →</a><a href="tools.html">Browse all tools →</a></div></main>
+<div class="wrap overview">
+<dl class="numbers"><div><dt id="action-total">104</dt><dd>Launcher actions</dd></div>
+<div><dt>8</dt><dd>Tool groups</dd></div><div><dt>0</dt><dd>File uploads</dd></div></dl>
+<section class="chooser">
+<h2>Start with a file.<br><span>See what fits.</span></h2>
+<p>Pick a sample to see which tools Muzu brings forward.</p>
+<div class="types" role="group" aria-label="Sample file type">
+<button aria-pressed="true">Photo</button><button aria-pressed="false">PDF</button><button aria-pressed="false">Video</button><button aria-pressed="false">Audio</button><button aria-pressed="false">Archive</button>
+</div>
+<div class="match" data-kind="0">
+<div class="file-art" aria-hidden="true"><div class="specimen"><div class="cover"></div><b id="file-label">Summit.jpg</b></div></div>
+<div class="suggestions" aria-live="polite"><h3 id="task-title">Get a photo ready to send</h3><ul id="file-actions"></ul><a href="tools.html#catalog">Explore all tools →</a></div>
+</div>
+</section>
+<section class="stories">
+<h2>From a messy desktop<br><span>to a clean handoff.</span></h2>
+<article>
+<div class="sample-card private">
+<div class="message-paper">
+<div class="sender"><svg viewBox="0 0 23 20" aria-hidden="true"><use href="#bunny"/></svg>Trail club</div>
+<strong>Saturday plans</strong>
+<p>We’re meeting at <span>14 Maple Lane</span>.<br>Bring water and a camera.</p>
+<p>Send photos to<br><span>sam@example.com</span></p>
+</div>
+</div>
+<div class="story-text"><small>Capture</small><h3>Keep the moment.<br>Hide the details.</h3><p>Cover a name or address with a black box. On Windows, draw the masks yourself and review the full screen before saving a copy.</p>
+<button id="cover-private" aria-pressed="false">Mask sample details</button></div>
+</article>
+<article>
+<div class="sample-card sort"><div class="file-window"><strong>Downloads</strong><div id="tray-files"></div><output id="sort-result">4 sample files</output></div></div>
+<div class="story-text"><small>Explorer</small><h3>Clean up Downloads.<br>Change your mind.</h3><p>Preview which files go where, then move them by type. Try sorting these four samples and undo it in one click.</p>
+<button id="tidy-files">Sort sample files</button></div>
+</article>
+</section>
+</div>
+<section class="panorama">
+<div><svg viewBox="0 0 23 20" aria-hidden="true"><use href="#duck"/></svg>
+<h2>Your files stay<br>on your PC.</h2><p>Convert photos, rearrange pages and read text with local tools. No Muzu account required.</p>
+<a href="privacy.html">How privacy works →</a></div>
+</section>
+<section class="wrap finish">
+<h2>Ready when you are.</h2>
+<p>Download the ZIP, extract it and start Muzu.exe.<br>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> to bring up the wheel.</p>
+<div class="primary"><a class="download" href="Muzu-win-x64.zip" download>Get Muzu for Windows ↓</a><a href="demos.html">Try the live demos →</a></div>
+<small>Free and open source · Windows 10 &amp; 11 x64 · Unsigned preview</small>
+<p class="reach">Need help? <a href="mailto:ns@mozrella.com">ns@mozrella.com</a></p>
+</section>
+</main>
 <footer>
 <div class="wrap columns">
-<div><a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">muzu</a><p>A Windows toolbox.<br>Made for the small jobs.</p></div>
+<div><a class="brand" href="index.html"><img src="mark.svg" width="34" height="34" alt="">muzu</a><p>A Windows toolbox.<br>Made for the small jobs.</p><a class="contact-mail" href="mailto:ns@mozrella.com">ns@mozrella.com</a></div>
 <div><h3>Explore</h3><a href="index.html">Home</a><a href="tools.html">All tools</a><a href="demos.html">Live demos</a><a href="help.html">Setup &amp; help</a><a href="help.html#faq">Questions</a></div>
 <div><h3>Project</h3><a href="https://github.com/nAItiklearn/muzu">Source code ↗</a><a href="https://github.com/nAItiklearn/muzu/issues">Report a bug ↗</a><a href="notices.html">Licenses</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
 <div><h3>Get Muzu</h3><a href="Muzu-win-x64.zip" download>Windows x64 ↓</a><a href="https://github.com/nAItiklearn/muzu#build">Build it yourself ↗</a><a href="SHA256SUMS.txt">Verify download</a></div>
