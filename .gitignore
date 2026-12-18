@@ -1,0 +1,13 @@
+/*.jpg
+/*.jpeg
+/*.png
+/*.webp
+/.agents/
+/.codex/
+/docs/zlurp/
+/docs/ZLURP-FEATURES.md
+bin/
+obj/
+out/
+.vs/
+*.user
