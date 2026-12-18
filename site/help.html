@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setup &amp; help — Muzu</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
+</head><body>
+<header><a href="./" class="brand"><img width="34" height="34" src="mark.svg" alt="">muzu</a><div class="actions"><button type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></g></svg></button><a href="./">← Home</a></div></header>
+<main class="policy">
+<h1>Setup &amp; help</h1><p>Get the Windows preview running.</p><small>Updated 18 December 2026</small>
+<section><h2>1. Check the download</h2><p>Download the <a href="Muzu-win-x64.zip" download>x64 ZIP</a>. Compare the result of <code>Get-FileHash .\Muzu-win-x64.zip</code> in PowerShell with the <a href="SHA256SUMS.txt">published checksum</a> for this build. A matching hash checks the bytes, not the identity of the publisher. This preview is unsigned. If unsure, review the source and build it yourself.</p></section>
+<section><h2>2. Open the wheel</h2><p>Extract the entire folder, then launch Muzu.exe. Press Ctrl + Alt + Space while working in another window. If the shortcut is taken, click the tray icon. Search by typing, use the arrow keys and Enter, and press Escape to go back. Right-click the tray icon to show a drop target or quit.</p></section>
+<section><h2>3. Enable optional tools</h2><p>For media conversions install a trusted <a href="https://ffmpeg.org/download.html">FFmpeg build</a>. Restart Muzu and check Settings → Media engine location. OCR requires a Windows language with text recognition installed. Windows + V controls clipboard history.</p></section>
+<section><h2>Remove Muzu</h2><p>Quit through the tray icon and remove the extracted folder. Muzu creates no startup entry. Keep any output files you saved. Separately installed software is managed separately.</p></section>
+<section><h2>Report a problem</h2><p>Include your Windows version, the tool name and steps to reproduce in a <a href="https://github.com/nAItiklearn/muzu/issues/new">GitHub issue</a>. Leave out private files and credentials.</p></section>
+
+</main>
+<footer class="legal"><div class="wrap"><a href="terms.html">Terms of use</a><a href="privacy.html">Privacy</a><a href="notices.html">Licenses</a></div></footer>
+</body></html>

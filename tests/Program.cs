@@ -176,6 +176,7 @@ class Checks
             if (args.Contains("--snapshot")) screenshot.Save("out/launcher.png", ImageFormat.Png);
             var search = app.Controls.OfType<TextBox>().Single();
             var list = app.Controls.OfType<ListBox>().Single();
+            var catalog = new Dictionary<string, string[]>();
             int actions = 0;
             for (int i = 0; i < app.groups.Length; i++)
             {
@@ -186,8 +187,12 @@ class Checks
                 Check(app.Hit(pt) == i, "hit " + app.groups[i]);
                 app.SelectGroup(app.groups[i]);
                 Check(list.Items.Count > 0 && list.Items.Cast<object>().All(x => !string.IsNullOrWhiteSpace(x.ToString())), "labels " + app.groups[i]);
+                catalog[app.groups[i]] = list.Items.Cast<object>().Select(item => item.ToString()!).ToArray();
                 actions += list.Items.Count;
             }
+            if (args.Contains("--catalog"))
+                File.WriteAllText("site/actions.json", System.Text.Json.JsonSerializer.Serialize(catalog,
+                    new System.Text.Json.JsonSerializerOptions { WriteIndented = true }));
             Console.WriteLine($"Actions: {actions}");
             app.SelectGroup("");
             search.Text = "jpeg";

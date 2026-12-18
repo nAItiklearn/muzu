@@ -3,29 +3,89 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbfaf4">
-<title>Muzu — A little room on your desktop</title>
+<title>Muzu — Windows tools, one wheel</title>
 <meta name="description" content="A free open-source Windows utility. Convert files, arrange windows and capture text from a wheel at your pointer.">
 <link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css">
 <script src="gsap.min.js" defer></script>
 <script src="site.js" defer></script>
+<script src="demo.js" defer></script>
+<link rel="stylesheet" href="demo.css">
+<link rel="stylesheet" href="hero.css">
+<script src="hero.js" defer></script>
+<link rel="stylesheet" href="theme.css">
+<script src="theme.js"></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="#top"><img width="34" height="34" src="mark.svg" alt="">muzu</a>
-<nav aria-label="Main"><a href="#wheel">The wheel</a><a href="#guide">How it works</a><a href="#faq">FAQ</a></nav>
-<a class="github" href="https://github.com/nAItiklearn/muzu">GitHub <span aria-hidden="true">↗</span></a>
-</header>
+<nav aria-label="Main"><a href="#demo">Demo</a><a href="#wheel">The wheel</a><a href="#guide">Try it</a><a href="#faq">FAQ</a></nav>
+<div class="actions"><button type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></g></svg></button><a class="github" href="https://github.com/nAItiklearn/muzu">GitHub <span aria-hidden="true">↗</span></a>
+</div></header>
 <main id="main">
 <section class="hero">
+<div class="performance" aria-hidden="true">
+<div class="orbit">
+<div class="track"></div>
+<div class="halo"></div>
+<div class="photo-card"><div></div><span>Valley.png</span></div>
+<div class="instrument">
+<svg viewBox="0 0 320 320" role="presentation" id="dial">
+<defs>
+<linearGradient id="porcelain" x1=".2" y1="0" x2=".8" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#edf1f7"/></linearGradient>
+<linearGradient id="rim" x2=".4" y2="1"><stop stop-color="#f4f7fc"/><stop offset="1" stop-color="#cbd3e0"/></linearGradient>
+</defs>
+<circle cx="160" cy="160" r="159" fill="url(#rim)"/>
+<g class="slices"></g>
+<circle cx="160" cy="160" r="68" fill="url(#porcelain)" stroke="#fff" stroke-width="2"/>
+<circle cx="160" cy="160" r="53" fill="#214fc4"/>
+<path d="M130 174l15-35 15 30 15-30 15 35" stroke="white" fill="none" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+</svg>
+</div>
+<div class="chip jpeg">JPG</div><div class="chip fit">100 KB</div><div class="chip webp">WebP</div>
+<div class="saved"><span>✓</span><div>Valley.jpg<small>Saved · 87 KB</small></div></div>
+<svg class="arrow" viewBox="0 0 34 44"><path fill="#111928" stroke="white" stroke-linejoin="round" stroke-width="2" d="M3 2l28 23-13 2-8 13z"/></svg>
+</div>
+</div>
 <div class="intro">
-<h1>A little room<br>on your <em>desktop.</em></h1>
-<p>Convert files, snap windows and copy text from your screen. <br>One wheel at your cursor.</p>
+<h1>Windows tools, <em>one wheel.</em></h1>
+<p>Convert files, arrange windows and copy text from your screen.<br>Press <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>Space</kbd> to bring Muzu to your cursor.</p>
 <div class="primary"><a class="download" href="Muzu-win-x64.zip" download><svg width="18" height="18" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M1 1h8.25v8.25H1zm9.75 0H19v8.25h-8.25zM1 10.75h8.25V19H1zm9.75 0H19V19h-8.25z"/></svg>Download for Windows</a>
-<a class="tour" href="#wheel">Explore the wheel <span aria-hidden="true">↓</span></a></div>
+<a class="tour" href="#demo"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg>Watch demo</a></div>
 <small>Free and open source &nbsp; · &nbsp; x64 preview &nbsp; · &nbsp; 62 MB</small>
 </div>
-<div class="landscape" aria-hidden="true"></div>
+</section>
+<section id="demo" class="wrap">
+<h2>Watch the wheel <em>at work.</em></h2>
+<div class="switches" role="group" aria-label="Demo scenes">
+<button data-scene="0" aria-pressed="true">Shrink a photo</button>
+<button data-scene="1" aria-pressed="false">Snap a window</button>
+<button data-scene="2" aria-pressed="false">Copy text</button>
+</div>
+<div class="stage" aria-hidden="true">
+<div class="desk">
+<div class="explorer">
+<div class="bar"><span class="folder"></span>Field notes <span class="windowBtns">−　□　×</span></div>
+<div class="address">←　 →　 ↑　 <span>Home　 ›　 Pictures　 ›　 Field notes</span></div>
+<div class="side">Home<br>Desktop<br>Downloads<br>Documents<br><strong>Pictures</strong><br>Music<br>Videos</div>
+<div class="files">
+<div><i class="folder"></i>Research</div><div><i class="folder"></i>Scans</div><div><i class="folder"></i>Exports</div>
+<div id="source"><i class="thumb"></i>Valley.png</div>
+<div class="result"><i class="thumb"></i>Valley - muzu.jpg</div>
+</div>
+</div>
+<div class="note"><small>Trip notes</small><b>Meet at the lake</b><span>Saturday, 9 am</span><div class="mask"></div></div>
+<img class="demo-wheel" src="launcher.png" alt="">
+<div class="actionlist"><b>muzu</b><span></span><strong></strong><span></span></div>
+<div class="toast"></div>
+<div class="ghost thumb"></div>
+<div class="pointer"><svg viewBox="0 0 24 32"><path d="M2 2v25l6-6 5 10 5-2-5-10 9-1Z" fill="#102435" stroke="white" stroke-width="1.6"/></svg></div>
+<div class="taskbar"><i></i><span class="folder"></span><img src="mark.svg" alt=""></div>
+</div>
+</div>
+<div class="legend"><p id="sceneText" aria-live="polite">Drop a photo on Muzu and choose a size limit. The original stays in place.</p>
+<button id="play" type="button">Play demo</button></div>
+<small>Illustrated walkthrough · Try the <a href="#guide">working JPEG demo</a> below.</small>
 </section>
 <section id="wheel" class="wrap showcase">
 <div class="visual">
@@ -43,7 +103,29 @@
 </section>
 <section id="guide">
 <div class="wrap">
-<h2>From your keyboard <em>to a smaller file.</em></h2>
+<div class="studiohead">
+<div><h2>Fit the upload limit.</h2><p>Try the JPEG tool in your browser. Your photo stays on this device.</p></div>
+</div>
+<div class="lab">
+<div class="sample">
+<img id="picture" src="valley.svg" width="1600" height="540" alt="Mountain landscape sample">
+<span id="caption">Valley.svg</span>
+<label for="photo" class="upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10l7-7 7 7M12 3v13M3 15v6h18v-6"/></svg>Choose image</label>
+<input type="file" aria-label="Choose JPEG or PNG" id="photo" accept="image/png,image/jpeg">
+</div>
+<div class="controls">
+<div class="editTitle"><h3>JPEG export</h3><button id="reset" type="button">Reset</button></div>
+<fieldset><legend>Target size</legend>
+<label><input type="radio" name="limit" value="50">50 KB</label>
+<label><input type="radio" name="limit" value="100" checked>100 KB</label>
+<label><input type="radio" name="limit" value="250">250 KB</label>
+</fieldset>
+<div class="meter"><span></span></div>
+<div id="stats" role="status">Preparing preview…</div>
+<a id="save" download="muzu.jpg">Download JPEG <span aria-hidden="true">↓</span></a>
+</div>
+</div>
+<h3 class="desktopGuide">On Windows</h3>
 <div class="steps">
 <article><div class="keys"><kbd>Ctrl</kbd><kbd>Alt</kbd><kbd>Space</kbd></div><h3>Open at your cursor</h3><p>Run Muzu, then press the shortcut from your desktop. You can also open it from the system tray.</p></article>
 <article><div class="file"><span>JPG</span>hillside.jpg</div><h3>Drop a photo</h3><p>Drag it onto the wheel. Muzu filters the list to tools that work with that file type.</p></article>
@@ -65,9 +147,9 @@
 <footer>
 <div class="wrap columns">
 <div><a class="brand" href="#top"><img src="mark.svg" width="34" height="34" alt="">muzu</a><p>A Windows toolbox.<br>Made for the small jobs.</p></div>
-<div><h3>Explore</h3><a href="#wheel">The wheel</a><a href="#guide">Walkthrough</a><a href="#faq">Questions</a></div>
-<div><h3>Project</h3><a href="https://github.com/nAItiklearn/muzu">Source code ↗</a><a href="https://github.com/nAItiklearn/muzu/issues">Report a bug ↗</a><a href="https://github.com/nAItiklearn/muzu/blob/main/LICENSE">MIT license ↗</a></div>
-<div><h3>Get Muzu</h3><a href="Muzu-win-x64.zip" download>Windows x64 ↓</a><a href="https://github.com/nAItiklearn/muzu#build">Build it yourself ↗</a></div>
+<div><h3>Explore</h3><a href="#wheel">The wheel</a><a href="#guide">Walkthrough</a><a href="#faq">Questions</a><a href="help.html">Setup &amp; help</a></div>
+<div><h3>Project</h3><a href="https://github.com/nAItiklearn/muzu">Source code ↗</a><a href="https://github.com/nAItiklearn/muzu/issues">Report a bug ↗</a><a href="notices.html">Licenses</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></div>
+<div><h3>Get Muzu</h3><a href="Muzu-win-x64.zip" download>Windows x64 ↓</a><a href="https://github.com/nAItiklearn/muzu#build">Build it yourself ↗</a><a href="SHA256SUMS.txt">Verify download</a></div>
 </div>
 <div class="end"><span aria-hidden="true">muzu</span><a href="#top">Back to top ↑</a></div>
 </footer>

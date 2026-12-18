@@ -1,0 +1,64 @@
+﻿.actions{display:flex;align-items:center;gap:14px}
+#theme{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #b2bac766}
+#theme:hover{background:#8198c21c}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+#guide{background:#f1f3f6}
+.studiohead{display:flex;align-items:center;justify-content:space-between}
+.studiohead h2{font:600 clamp(39px,4.1vw,66px)/1.08 "Segoe UI",sans-serif;letter-spacing:-.064em;max-width:none}
+.studiohead p{margin-top:14px;font-size:18px}
+.lab{border-radius:30px;box-shadow:0 24px 55px #18253a12,0 2px 6px #243e590a;padding:12px;gap:0;background:#fff;color:#172134;grid-template-columns:1.4fr 1fr;overflow:hidden;margin-top:38px}
+.sample{height:400px;background:#d9e6f4;border-radius:22px}
+.sample img[src="valley.svg"]{background:linear-gradient(#c6dffc,#fffdf2 65%);object-position:69% bottom}
+.sample #caption{color:white;background:#142843b8;border:1px solid #fff3;backdrop-filter:blur(12px);left:20px;top:20px;font:500 14px/1.4 "Segoe UI",sans-serif}
+.controls{padding:28px clamp(24px,3.3vw,58px)}
+.editTitle{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.editTitle h3{font-size:25px;letter-spacing:-.045em}
+#reset{font-size:14px;color:#345ba3;min-height:44px}
+.upload{position:absolute;bottom:25px;left:50%;transform:translateX(-50%);border-radius:40px;background:white;color:#162233;box-shadow:0 5px 24px #0d2a6340;white-space:nowrap;text-decoration:none;gap:10px;padding:13px 22px}
+.upload:hover{background:#f1f5ff}
+.sample:has(#photo:focus-visible) .upload{outline:3px solid #ce6412;outline-offset:4px}
+.controls fieldset{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#edf1f7;padding:4px;border-radius:14px;margin:0;position:relative;min-width:0}
+.controls legend{position:absolute;bottom:100%;left:0;font-size:14px;color:#4c596d}
+.controls fieldset label{text-align:center;border:0;border-radius:11px;padding:12px 2px;font-size:15px;white-space:nowrap;transition:background .2s}
+.controls fieldset label:has(:checked){background:white;color:#214cb2;font-weight:600;box-shadow:0 2px 6px #18253b21}
+.meter{margin:28px 0 12px;background:#e3e9f3;border-radius:4px;overflow:hidden}
+.meter span{height:6px;background:#3761c7;display:block;transform-origin:left;transition:transform .4s ease-out;border-radius:4px}
+#stats{font-variant-numeric:tabular-nums;min-height:46px;color:#4a5872;font-size:14px;line-height:1.5}
+#save{margin-top:8px;background:#1b263b;color:white;border-radius:13px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+#save:hover{background:#23499e}#save span{font-size:22px;line-height:1}
+.desktopGuide{margin-top:88px}
+.steps{margin-top:22px}.steps article>div{height:108px}
+[data-theme=dark]{color-scheme:dark;--blue:#9bb8ff;--ink:#f4f6ff;--paper:#111722}
+[data-theme=dark] body{background:#111722;--ink:#f4f6ff;--paper:#111722;color:#f4f6ff}
+[data-theme=dark] p,[data-theme=dark] small{color:#bcc8de}
+[data-theme=dark] .hero{background:radial-gradient(ellipse 45% 49% at 50% 24%,#24417260,transparent)}
+[data-theme=dark] .intro p{color:#c5d2eb}
+[data-theme=dark] :is(.github,.download,#play,.switches button[aria-pressed=true]){background:#eef3ff;color:#142033}
+[data-theme=dark] .tour{background:#23314a;color:white;border-color:#44536b}
+[data-theme=dark] #guide,[data-theme=dark] .visual{background:#182234}
+[data-theme=dark] .lab{background:#222f44;color:#fff}
+[data-theme=dark] :is(#stats,#reset,.controls legend){color:#c2d5f8}
+[data-theme=dark] .controls fieldset{background:#162034}
+[data-theme=dark] #save{background:#a4beff;color:#132139}
+[data-theme=dark] .steps kbd,[data-theme=dark] .file span{color:#18488e}
+[data-theme=dark] .orbit small{color:#344561}
+[data-theme=dark] .desk small{color:#43536d}
+[data-theme=dark] .end span{color:#91b6ff}
+[data-theme=dark] .skip{color:#182234}
+[data-theme=dark] .pager button:hover,[data-theme=dark] .switches button:hover{background:#385992;color:white}
+[data-theme=dark] :is(.description,.steps article,details,footer,#demo,.policy section){border-color:#394862}
+@media(max-width:820px){
+.lab{grid-template-columns:1fr}
+.controls{padding:22px 18px}
+.sample{height:270px}
+.studiohead p{font-size:16px}
+}
+@media(max-width:700px){
+.actions{gap:8px}.sample{height:230px}.lab{padding:8px}
+.controls{padding:16px 12px 12px}
+#stats{font-size:13px}
+.editTitle h3{font-size:22px}
+.columns a:not(.brand){padding:5px 0}
+}
+
