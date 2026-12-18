@@ -14,12 +14,13 @@
 <script src="hero.js" defer></script>
 <link rel="stylesheet" href="theme.css">
 <script src="theme.js"></script>
+<link rel="stylesheet" href="tools.css"><script src="tools.js" defer></script>
 </head>
 <body id="top">
 <a class="skip" href="#main">Skip to content</a>
 <header>
 <a class="brand" href="#top"><img width="34" height="34" src="mark.svg" alt="">muzu</a>
-<nav aria-label="Main"><a href="#demo">Demo</a><a href="#wheel">The wheel</a><a href="#guide">Try it</a><a href="#faq">FAQ</a></nav>
+<nav aria-label="Main"><a href="#demo">Demo</a><a href="#wheel">The wheel</a><a href="#guide">Try it</a><a href="#catalog">Tools</a></nav>
 <div class="actions"><button type="button" id="theme" aria-label="Dark theme" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" fill="none" aria-hidden="true"><path class="moon" d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12l2 2M4 20l2-2M18 6l2-2"/></g></svg></button><a class="github" href="https://github.com/nAItiklearn/muzu">GitHub <span aria-hidden="true">↗</span></a>
 </div></header>
 <main id="main">
@@ -101,6 +102,19 @@
 <div class="pager"><button type="button" id="prev" aria-label="Previous group">←</button><span id="position">01 / 08</span><button type="button" id="next" aria-label="Next group">→</button></div>
 </div>
 </section>
+<section id="catalog" class="wrap directory">
+<div class="facts">
+<div><strong id="count">102</strong>launcher entries</div>
+<div><strong>8</strong>tool groups</div>
+<div><strong>26</strong>FFmpeg recipes</div>
+<div><strong>97</strong>automated checks passed</div>
+</div>
+<h2>Find your tool.</h2>
+<div class="filters"><input type="search" id="query" placeholder="Search tools, like PDF or snap" aria-label="Search tools"><select id="category" aria-label="Tool group"><option value="">All groups</option></select></div>
+<div class="resultsHead"><p role="status" id="total">Loading tools…</p><button type="button" id="clear">Clear filters</button></div>
+<ul id="actions"></ul>
+<button type="button" id="more">Show all entries</button>
+</section>
 <section id="guide">
 <div class="wrap">
 <div class="studiohead">
@@ -108,12 +122,13 @@
 </div>
 <div class="lab">
 <div class="sample">
-<img id="picture" src="valley.svg" width="1600" height="540" alt="Mountain landscape sample">
-<span id="caption">Valley.svg</span>
+<img id="picture" src="lake.jpg" width="1600" height="1067" alt="Mountain landscape sample">
+<span id="caption">lake.jpg</span>
 <label for="photo" class="upload"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 10l7-7 7 7M12 3v13M3 15v6h18v-6"/></svg>Choose image</label>
 <input type="file" aria-label="Choose JPEG or PNG" id="photo" accept="image/png,image/jpeg">
 </div>
 <div class="controls">
+<div id="samples" role="group" aria-label="Try a photo"></div>
 <div class="editTitle"><h3>JPEG export</h3><button id="reset" type="button">Reset</button></div>
 <fieldset><legend>Target size</legend>
 <label><input type="radio" name="limit" value="50">50 KB</label>
@@ -133,6 +148,21 @@
 </div>
 </div>
 </section>
+<section class="wrap examples">
+<h2>Try two everyday tasks.</h2>
+<p>Interactive examples using sample data. Nothing here changes your files.</p>
+<div class="pair">
+<article><div class="scene duplicates">
+<div class="sheet"><small>Duplicate files</small><strong id="space" aria-live="polite">0 MB selected</strong>
+<label><input type="checkbox" value="12"> Archive / Lake.jpg <span>12 MB</span></label>
+<label><input type="checkbox" value="12"> Photos / Lake.jpg <span>12 MB</span></label>
+<label><input type="checkbox" value="12"> Desktop / Lake.jpg <span>12 MB</span></label>
+</div></div><h3>Keep the copy you want</h3><p>Select up to two identical copies to estimate the space you could recover.</p></article>
+<article><div class="scene ink"><div class="sheet"><small>Field trip permission</small><div class="lines"></div>
+<canvas id="ink" width="700" height="164" aria-label="Draw a practice mark here"></canvas>
+<button id="undoInk">Undo stroke</button><button id="drawInk">Show example</button></div></div>
+<h3>Ink on a PDF</h3><p>Draw a practice mark, then undo it. The desktop app saves a separate PDF.</p></article>
+</div></section>
 <section id="faq" class="wrap questions">
 <h2>The small<br><em>details.</em></h2>
 <div>

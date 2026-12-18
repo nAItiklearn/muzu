@@ -32,3 +32,7 @@ Run `dotnet publish app -c Release -r win-x64 --self-contained true -o out/Muzu`
 With Node.js, npm and .NET 10 installed, run `./package.ps1` in PowerShell. This creates the self-contained ZIP, SHA-256 checksum and a local copy of GSAP for the site. These generated files stay out of Git. Run `python -m http.server 4173 --bind 127.0.0.1 --directory site` and visit http://127.0.0.1:4173/. The website is a static local preview. See the notices page for third-party components.
 
 Use `dotnet run --project tests -- --media --ocr` to include local OCR and media checks. With no other instance running, `python tests/live.py` drives the packaged launcher and verifies a batch conversion without using your clipboard.
+
+### More desktop tools
+
+Explorer can organize selected top-level files into type folders. Preview names and tick items to move. Undo uses an in-memory history until exit and skips changed files and collisions. The file shelf holds paths while open and supports drag-out copies. Quick offers 1, 3 and 8 hour awake sessions that stop on low battery. Windows lid policies still apply. Files can read QR codes with ZXing.Net (Apache 2.0) and offers to copy text without opening it.

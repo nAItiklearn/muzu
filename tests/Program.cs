@@ -42,6 +42,32 @@ class Checks
             }
             Check(Launcher.DescribeOutput(PathFor("missing"), 300) == "Result unavailable", "missing result");
             Check(Launcher.DescribeOutput(temp.FullName, null) == "Folder extracted", "extracted folder");
+            Check(Launcher.ShouldRest(10,10,false,1) && !Launcher.ShouldRest(9,10,false,1), "awake deadline");
+            Check(Launcher.ShouldRest(1,0,true,.19f) && !Launcher.ShouldRest(1,0,false,.19f), "battery guard");
+            var matrix = new ZXing.QrCode.QRCodeWriter().encode("muzu-test", ZXing.BarcodeFormat.QR_CODE, 180, 180);
+            using (var qr = new Bitmap(180,180)) {
+                for(int y=0;y<180;y++) for(int x=0;x<180;x++) qr.SetPixel(x,y,matrix[x,y]?Color.Black:Color.White);
+                qr.Save(PathFor("qr.png"), ImageFormat.Png);
+            }
+            Check(Launcher.DecodeQr(PathFor("qr.png"))=="muzu-test","QR round trip");
+            var areaForTest = Directory.CreateDirectory(PathFor("organize")).FullName;
+            string note = Path.Combine(areaForTest, "todo.txt");
+            File.WriteAllText(note, "original");
+            Check(Launcher.CombineFiles([note], [note, PathFor("missing")]).Single() == note, "shelf drops missing and repeated files");
+            var plan = MovePlan.List(areaForTest).Single();
+            plan.Apply(false);
+            File.Move(plan.Destination, note + ".saved");
+            File.WriteAllText(plan.Destination, "replaced");
+            File.SetLastWriteTimeUtc(plan.Destination, plan.Modified);
+            try { plan.Apply(true); throw new Exception("replacement moved"); } catch (IOException) { }
+            Check(File.Exists(plan.Destination), "reject replacement with same length and timestamp");
+            File.Move(note + ".saved", plan.Destination, true);
+            File.WriteAllText(note, "new");
+            try { plan.Apply(true); throw new Exception("overwrite"); } catch (IOException) { }
+            Check(File.ReadAllText(note) == "new" && !MovePlan.List(areaForTest).Any(), "collision preserved");
+            File.Move(note, note + ".extra");
+            plan.Apply(true);
+            Check(File.ReadAllText(note) == "original", "undo organization");
             var file = PathFor("gradient.png");
             using (var image = new Bitmap(1024, 768))
             {

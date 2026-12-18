@@ -2,7 +2,7 @@ $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 dotnet publish app -c Release -r win-x64 --self-contained true -o out/Muzu
 if ($LASTEXITCODE -ne 0) { throw 'Publish failed' }
-Copy-Item LICENSE,README.md -Destination out/Muzu
+Copy-Item LICENSE,README.md,ZXing-LICENSE.txt -Destination out/Muzu
 (Get-Content LICENSE -Raw -Encoding UTF8).Replace('2026 Muzu contributors','2025 empira') | Set-Content out/Muzu/PDFsharp-LICENSE.txt -Encoding utf8
 $cache = if ($env:NUGET_PACKAGES) { $env:NUGET_PACKAGES } else { "$HOME/.nuget/packages" }
 $assets = Get-Content app/obj/project.assets.json -Raw | ConvertFrom-Json

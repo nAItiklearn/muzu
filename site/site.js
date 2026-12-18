@@ -53,17 +53,38 @@ let revision = 0;
 let original = el('picture');
 let sourceBytes = 0;
 let outputURL;
-const sample = new Image();
-sample.src = 'valley.svg';
-el('reset').onclick = () => {
-  if (original.src.startsWith('blob:')) URL.revokeObjectURL(original.src);
-  original = sample;
-  el('picture').src = 'valley.svg';
-  el('picture').alt = 'Mountain landscape sample';
-  el('caption').textContent = 'Valley.svg';
-  document.querySelector('[value="100"]').checked = true;
-  sourceBytes = 0;
+const photos = [
+  ['lake.jpg','A cabin beside a mountain lake',391759],
+  ['forest.jpg','A stream in a forest',565571],
+  ['trail.jpg','A road through a desert canyon',763738]
+];
+function highlight(index){
+  [...el('samples').children].forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
+}
+function choosePhoto(index){
+  if(original.src.startsWith('blob:')) URL.revokeObjectURL(original.src);
+  const [path,description,bytes]=photos[index];
+  original=new Image();
+  original.src=path;
+  el('picture').src=path;
+  el('picture').alt=description;
+  el('caption').textContent=path;
+  sourceBytes=bytes;
+  highlight(index);
   preview();
+}
+photos.forEach(([path,alt],index)=>{
+  const button=document.createElement('button');
+  const image=new Image();
+  image.src=path;image.alt=alt;
+  button.type='button';
+  button.append(image);
+  button.onclick=()=>choosePhoto(index);
+  el('samples').append(button);
+});
+el('reset').onclick=()=>{
+  document.querySelector('[value="100"]').checked=true;
+  choosePhoto(0);
 };
 const encode = (canvas, quality) => new Promise(resolve => canvas.toBlob(resolve,'image/jpeg',quality));
 async function preview() {
@@ -122,6 +143,7 @@ el('photo').onchange = async event => {
     if (id !== revision) { URL.revokeObjectURL(image.src); return; }
     if (original.src.startsWith('blob:')) URL.revokeObjectURL(original.src);
     original = image;
+    highlight(-1);
     el('picture').src = image.src;
     el('picture').alt = 'Your selected photo';
     el('caption').textContent = file.name;
@@ -133,4 +155,4 @@ el('photo').onchange = async event => {
   }
 };
 document.querySelectorAll('[name=limit]').forEach(input => input.onchange = preview);
-preview();
+choosePhoto(0);

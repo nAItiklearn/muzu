@@ -40,10 +40,23 @@ sealed partial class Launcher
         dock.MouseClick += (_, e) => { if (e.Button == MouseButtons.Left) Open(); };
         dock.Show();
     }
-    void Awake(bool enabled)
+    readonly System.Windows.Forms.Timer wakeTimer = new() { Interval = 15000 };
+    long wakeEnd;
+    internal static bool ShouldRest(long now, long deadline, bool battery, float level) =>
+        (deadline > 0 && now >= deadline) || (battery && level >= 0 && level <= .2f);
+    void CheckWake()
+    {
+        var power = SystemInformation.PowerStatus;
+        if (ShouldRest(Environment.TickCount64, wakeEnd, power.PowerLineStatus == PowerLineStatus.Offline, power.BatteryLifePercent))
+            Awake(false);
+    }
+
+    void Awake(bool enabled, int hours = 0)
     {
         if (SetThreadExecutionState(enabled ? 0x80000003u : 0x80000000u) == 0) return;
         awake = enabled;
+        wakeEnd = enabled && hours > 0 ? Environment.TickCount64 + hours * 3600000L : 0;
+        wakeTimer.Enabled = enabled;
         tray.Text = enabled ? "Muzu  •  Keeping display awake" : "Muzu   •   Ctrl + Alt + Space";
     }
     static void Launch(string path, params string[] args)
@@ -106,6 +119,17 @@ sealed partial class Launcher
     void BuildTools()
     {
         FileTools();
+        Add("Explorer", "Float files • shelf", Shelf);
+        wakeTimer.Tick += (_, _) => CheckWake();
+        foreach (int hours in new[] { 1, 3, 8 })
+            Add("Quick", $"Keep awake for {hours} h", () =>
+            {
+                Awake(true, hours);
+                CheckWake();
+                MessageBox.Show(awake ? $"Awake for up to {hours} h. Lid settings still apply." : "Awake mode unavailable or battery low.", "Muzu");
+            });
+        Add("Explorer", "Organize folder • preview", () => Organize(false));
+        Add("Explorer", "Undo organized files", () => Organize(true));
         foreach (string mode in new[] { "Left half", "Right half", "Maximize", "Center", "Top half", "Bottom half", "Left third", "Middle third", "Right third" })
             Add("Windows", mode, () => Snap(mode));
         Add("Windows", "Focus • minimize other windows", () =>

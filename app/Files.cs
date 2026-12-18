@@ -48,6 +48,12 @@ sealed partial class Launcher
         ["Mono audio"] = (".wav", ["-vn", "-ac", "1"]),
         ["Remove silence from audio"] = (".wav", ["-vn", "-af", "silenceremove=start_periods=1:start_threshold=-45dB:stop_periods=-1:stop_duration=0.5:stop_threshold=-45dB"]),
         ["Audio waveform"] = (".png", ["-filter_complex", "showwavespic=s=1200x280:colors=0x3461d6", "-frames:v", "1"]),
+        ["Audio half speed"] = (".wav", ["-vn", "-af", "atempo=0.5"]),
+        ["Audio double speed"] = (".wav", ["-vn", "-af", "atempo=2"]),
+        ["Video half speed"] = (".mp4", ["-vf", "setpts=2*PTS", "-af", "atempo=0.5", "-c:v", "libx264"]),
+        ["Video double speed"] = (".mp4", ["-vf", "setpts=0.5*PTS", "-af", "atempo=2", "-c:v", "libx264"]),
+        ["Square video crop"] = (".mp4", ["-vf", "crop=min(iw\\,ih):min(iw\\,ih)", "-c:v", "libx264"]),
+        ["MOV video"] = (".mov", ["-c:v", "libx264", "-c:a", "aac"]),
         ["Trim video"] = (".mp4", []),
         ["Trim audio"] = (".mp3", [])
     };
@@ -63,7 +69,7 @@ sealed partial class Launcher
             ".pdf" => pdf.Contains(label) || label.Contains("PDF"),
             ".heic" or ".avif" or ".webp" or ".heif" => label.StartsWith("HEIC"),
             ".png" or ".jpg" or ".bmp" or ".jpeg" or ".gif" or ".tiff" or ".tif" =>
-                photo.Contains(label) || label is "Read image text" or "WebP image" or "Merge PDF or images" or "Image collage",
+                photo.Contains(label) || label is "Read QR code" or "Read image text" or "WebP image" or "Merge PDF or images" or "Image collage",
             ".mp4" or ".mov" or ".avi" or ".mkv" or ".webm" or ".m4v" or ".wmv" =>
                 media.ContainsKey(label) && !label.StartsWith("HEIC") && label != "WebP image",
             ".wav" or ".flac" or ".mp3" or ".m4a" or ".ogg" or ".aac" or ".opus" or ".wma" =>
@@ -81,10 +87,27 @@ sealed partial class Launcher
         _ => 1
     };
 
+    internal static string DecodeQr(string path)
+    {
+        using var source = Image.FromFile(path);
+        int w = source.Width, h = source.Height;
+        if ((long)w*h > 24000000) throw new IOException("Use a smaller image for QR reading.");
+        using var image = new Bitmap(w,h,System.Drawing.Imaging.PixelFormat.Format32bppArgb);
+        using (var g = Graphics.FromImage(image)) { g.Clear(Color.White); g.DrawImageUnscaled(source,0,0); }
+        var data = image.LockBits(new Rectangle(0,0,w,h),System.Drawing.Imaging.ImageLockMode.ReadOnly,image.PixelFormat);
+        byte[] buffer = new byte[w*h*4];
+        try { System.Runtime.InteropServices.Marshal.Copy(data.Scan0,buffer,0,buffer.Length); }
+        finally { image.UnlockBits(data); }
+        var reader = new ZXing.BarcodeReaderGeneric();
+        reader.Options.PossibleFormats = [ZXing.BarcodeFormat.QR_CODE];
+        return reader.Decode(buffer,w,h,ZXing.RGBLuminanceSource.BitmapFormat.BGRA32)?.Text
+            ?? throw new IOException("No readable QR code found.");
+    }
+
     void FileTools()
     {
         Add("Files", "Choose other files", Pick);
-        foreach (var label in photo.Concat(pdf).Concat(media.Keys).Concat(["Image collage", "Format JSON", "Minify JSON", "Table to JSON", "Create ZIP", "Extract ZIP", "Sign PDF with ink", "Read image text", "PDF page to PNG", "Compress PDF scans"]))
+        foreach (var label in photo.Concat(pdf).Concat(media.Keys).Concat(["Read QR code", "Image collage", "Format JSON", "Minify JSON", "Table to JSON", "Create ZIP", "Extract ZIP", "Sign PDF with ink", "Read image text", "PDF page to PNG", "Compress PDF scans"]))
             tools.Add(new("Files", label, () => ConvertFiles(label)));
     }
 
@@ -100,8 +123,14 @@ sealed partial class Launcher
     async Task ConvertFiles(string label)
     {
         string[] paths = Selection();
-        if (paths.Length > 1 && label is "Sign PDF with ink" or "Read image text" or "PDF page to PNG" or "Compress PDF scans")
+        if (paths.Length > 1 && label is "Read QR code" or "Sign PDF with ink" or "Read image text" or "PDF page to PNG" or "Compress PDF scans")
             throw new ArgumentException("Choose one file for this action.");
+        if (label == "Read QR code")
+        {
+            string text = await Task.Run(() => DecodeQr(paths[0]));
+            if (Confirm(text.Truncate(500) + "\n\nCopy decoded text?")) Clipboard.SetText(text);
+            return;
+        }
         if (label == "Sign PDF with ink") { await Sign(paths[0]); return; }
         if (label == "Read image text") { using var source = Image.FromFile(paths[0]); using var pixels = new Bitmap(source); await Recognize(pixels); return; }
         if (label == "PDF page to PNG" || label == "Compress PDF scans") { await RenderPdf(paths[0], label == "PDF page to PNG"); return; }

@@ -32,8 +32,15 @@
     "Mono audio",
     "Remove silence from audio",
     "Audio waveform",
+    "Audio half speed",
+    "Audio double speed",
+    "Video half speed",
+    "Video double speed",
+    "Square video crop",
+    "MOV video",
     "Trim video",
     "Trim audio",
+    "Read QR code",
     "Image collage",
     "Format JSON",
     "Minify JSON",
@@ -58,6 +65,9 @@
     "Focus \u2022 minimize other windows"
   ],
   "Explorer": [
+    "Float files \u2022 shelf",
+    "Organize folder \u2022 preview",
+    "Undo organized files",
     "Copy paths",
     "Open terminal in folder",
     "Create text file",
@@ -82,6 +92,9 @@
     "Save clipboard image"
   ],
   "Quick": [
+    "Keep awake for 1 h",
+    "Keep awake for 3 h",
+    "Keep awake for 8 h",
     "Keep awake \u2022 toggle",
     "Dark / light \u2022 Windows colors",
     "Screen wipe \u2022 Esc to exit",

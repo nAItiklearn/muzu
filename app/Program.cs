@@ -244,7 +244,7 @@ sealed partial class Launcher : Form
     protected override void OnFormClosed(FormClosedEventArgs e)
     {
         if (registered) UnregisterHotKey(Handle, 1);
-        Awake(false); dock?.Dispose(); tray.Dispose(); menu.Dispose(); mark.Dispose();
+        Awake(false); wakeTimer.Dispose(); shelf?.Dispose(); dock?.Dispose(); tray.Dispose(); menu.Dispose(); mark.Dispose();
         small.Dispose(); bold.Dispose(); title.Dispose(); symbols.Dispose(); base.OnFormClosed(e);
     }
 }
