@@ -60,3 +60,53 @@ header nav [aria-current]{color:var(--blue);box-shadow:inset 0 -2px}
 
 @media(max-width:980px){header nav{gap:14px}}
 @media(max-width:760px){header nav{gap:0;justify-content:space-between;font-size:clamp(12px,3.4vw,14px)}}
+
+/* Footer landscape. The island surfaces sit 62% down the scene. */
+footer {
+  background:linear-gradient(var(--paper),#edf8ff 15%,#bce3ff 53%,#73baff 81%,#93d4ff);
+  color:#102b53;overflow:hidden;padding-top:clamp(52px,6vw,104px)
+}
+footer .columns h3 {font:400 30px/1.1 "Muzu Pixel",serif;letter-spacing:0}
+footer .columns p {color:#314e70}
+footer .columns a:hover {text-decoration:underline;text-underline-offset:4px}
+footer .columns .brand {font-size:40px}
+.end {
+  height:clamp(260px,28vw,540px);margin-top:clamp(38px,4vw,78px);
+  position:relative;isolation:isolate;text-align:center;
+  background:url("footer-world.svg") center bottom / 100% 100% no-repeat
+}
+.end:before,.end:after {
+  content:"";position:absolute;width:14%;aspect-ratio:50/18;top:4%;left:8%;
+  background:url("footer-cloud.svg") center/contain no-repeat;z-index:-1
+}
+.end:after {left:auto;right:11%;width:11%;top:15%}
+.end svg {position:absolute;bottom:38%;width:min(5.6vw,108px);shape-rendering:crispEdges;transform-origin:center bottom}
+.meadow-bunny {left:12.5%;color:#946ed1}
+.meadow-duck {right:12.5%;scale:-1 1;color:#ffcd38}
+.end span {position:absolute;inset:0 0 auto;font:400 clamp(134px,16vw,308px)/.9 "Muzu Pixel",serif;letter-spacing:-.025em}
+.end a {position:absolute;top:63%;left:50%;translate:-50% -50%;border-radius:40px;padding:12px 22px;background:#102b53;color:white;white-space:nowrap;font-size:15px}
+.end a:hover {background:#214fa7;color:white}
+[data-theme=dark] footer {background:linear-gradient(#181a1e,#1b2a42 35%,#244b87 72%,#5b89cb);color:#f0f6ff}
+[data-theme=dark] footer .columns p {color:#c4d7ec}
+[data-theme=dark] footer .columns a:hover {color:white}
+@media(max-width:700px) {
+ footer .columns h3 {font-size:25px;margin-bottom:12px}
+ footer .columns .brand {font-size:32px}
+ footer .columns a:not(.brand) {margin-top:0;padding:9px 0;line-height:1.35}
+ .end {height:clamp(190px,50vw,270px);background-size:100% 70%}
+ .end svg {width:7.5vw;bottom:26.6%}
+ .meadow-bunny {left:11%}
+ .meadow-duck {right:11%}
+ .end span {font-size:clamp(78px,24vw,132px)}
+ .end a {font-size:13px;padding:12px 16px;top:66%}
+ .end:before {width:18%;left:3%}
+ .end:after {width:15%;right:4%}
+}
+@media(prefers-reduced-motion:no-preference){
+ .end:before,.end:after {animation:footerBreeze 12s ease-in-out infinite alternate}
+ .end:after {animation-delay:-9s}
+ @keyframes footerBreeze {to{transform:translateX(32%)}}
+ .meadow-bunny {animation:rabbitLeap 5s infinite}
+ .meadow-duck {animation:duckWalk 4.7s -2s infinite}
+ .end svg:hover {animation:petBounce .55s ease-out}
+}

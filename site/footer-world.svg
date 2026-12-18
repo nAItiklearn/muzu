@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 100" preserveAspectRatio="none" shape-rendering="crispEdges">
+  <defs>
+    <g id="sprout">
+      <path fill="#48a947" d="M-1 0v-5h2v5z"/>
+      <path fill="currentColor" d="M-3-4v-2h2v-2h2v2h2v2H1v2h-2v-2z"/>
+      <path fill="#fff4a5" d="M-1-6h2v2h-2z"/>
+    </g>
+    <g id="tree">
+      <path fill="#fff0c3" d="M-2 0v-19h4V0z"/>
+      <path fill="#28c975" d="M-13-16v-10h4v-6h5v-5h8v5h5v6h4v10H9v5H-9v-5z"/>
+      <path fill="#1cad68" d="M0-11v-10h13v5H9v5z"/>
+    </g>
+    <g id="bank">
+      <path fill="#ae8ddd" d="M0 68h80v9h-6v6h-8v6h-6v6h-9v5H0z"/>
+      <path fill="#8968c5" d="M0 77h12v6h16v6h9v5h7v6H0zM52 82h5v4h-5zM46 90h3v3h-3zM26 76h5v5h-5z"/>
+      <path fill="#2fbb75" d="M0 65h80v8H69v5h-4v-5H47v7h-4v-7H21v3h-5v-3H0z"/>
+      <path fill="#bcf95a" d="M0 62h26v-2h9v2h40v2h5v5H0z"/>
+    </g>
+    <pattern id="mist" width="60" height="14" patternUnits="userSpaceOnUse">
+      <path fill="#fff" d="M0 14V9h6V6h5v5h7V3h4V0h5v9h4v3h7V7h5v3h8V4h4v6h5v4z"/>
+    </pattern>
+  </defs>
+  <path fill="url(#mist)" opacity=".21" d="M0 42h360v14H0z"/>
+  <path fill="#fff" opacity=".21" d="M0 56h360v44H0z"/>
+  <path fill="#e1f4ff" opacity=".76" d="M0 85h55V74h21v-5h12v6h15v6h14v-4h12v5h37v-6h21v5h33v-6h15v5h21v-8h12v6h15v-7h21v10h56v19H0z"/>
+  <path fill="#fff" d="M0 93h76v-6h12v-4h14v6h22v4h28v-4h12v-4h6v-5h16v5h9v4h18v4h26v-6h17v-6h12v4h18v7h74v8H0z"/>
+  <use href="#bank"/><use href="#bank" transform="translate(360) scale(-1 1)"/>
+  <use href="#tree" x="20" y="62"/><use href="#tree" x="335" y="62"/>
+  <use href="#tree" transform="translate(353 62) scale(.58)"/>
+  <use href="#sprout" color="#ff80b4" x="40" y="62"/>
+  <use href="#sprout" color="#ffcc38" x="69" y="62"/>
+  <use href="#sprout" color="#fe78ac" x="318" y="62"/>
+  <use href="#sprout" color="#fff9c0" x="288" y="62"/>
+</svg>

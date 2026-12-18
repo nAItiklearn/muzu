@@ -1,4 +1,4 @@
-﻿.actions{display:flex;align-items:center;gap:14px}
+.actions{display:flex;align-items:center;gap:14px}
 #theme{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;border:1px solid #b2bac766}
 #theme:hover{background:#8198c21c}
 .sun,[data-theme=dark] .moon{display:none}
@@ -44,7 +44,6 @@
 [data-theme=dark] .steps kbd,[data-theme=dark] .file span{color:#18488e}
 [data-theme=dark] .orbit small{color:#344561}
 [data-theme=dark] .desk small{color:#43536d}
-[data-theme=dark] .end span{color:#91b6ff}
 [data-theme=dark] .skip{color:#202329}
 [data-theme=dark] .pager button:hover,[data-theme=dark] .switches button:hover{background:#385992;color:white}
 [data-theme=dark] :is(.description,.steps article,details,footer,#demo,.policy section){border-color:#394862}
