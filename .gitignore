@@ -11,3 +11,5 @@ obj/
 out/
 .vs/
 *.user
+/site/*.zip
+/site/gsap.min.js
